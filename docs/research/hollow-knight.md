@@ -81,17 +81,19 @@ Value and effort are first estimates. "Exists" means a community mod already cov
 ## Technical notes
 
 - **Loader choice**: the community Modding API is the standard for the original game. Every catalog mod uses it, it ships a built-in mod menu and has builds for all three systems, and Lumafly distributes mods through ModLinks. **Silksong uses BepInEx instead** (Thunderstore). The future `core/unity` therefore needs a thin loader adapter (Modding API and BepInEx); this is the first concrete "rule of two" case.
-- **Open question: which game version to target.** The 1.5.78.11833 beta branch keeps the Modding API, the whole mod catalog and the existing accessibility mods. The current Unity 6 build has no Modding API yet, but it runs on the same Unity line as Silksong, which loads mods through BepInEx 5; whether BepInEx works on current Hollow Knight is **unverified**. To be settled in the loader decision record.
+- **Target game version: the 1.5.78.11833 beta branch** (maintainer's choice, 2026-12-12; to be recorded in the loader decision record). The 1.5.78.11833 beta branch keeps the Modding API, the whole mod catalog and the existing accessibility mods. The current Unity 6 build has no Modding API yet, but it runs on the same Unity line as Silksong, which loads mods through BepInEx 5; whether BepInEx works on current Hollow Knight is **unverified**. Unity 6 stays an option to revisit if the community API moves to it.
 - **Hooks**: MonoMod `On.`/`IL.` hooks provided by the API (for example on `HeroController` for input and damage, `GameCameras`/camera shake controllers, PlayMaker FSMs for enemy behavior).
 - Key systems to map: `HeroController` (input, healing, damage), `InputHandler` (bindings), PlayMaker FSMs (most enemy and boss logic), `GameManager` (saving, scenes), audio playback for sound cues.
+- **Working setup (2026-12-12, Windows, Steam)**: Steam beta branch `1.5.78.11833` (build ID 20231655, Unity 2020.2.2f1), Lumafly 3.3.0, Modding API `1.5.78.11833-77`. The maintainer launched the game: the API version shows on the title screen, the Mods menu appears in Options, and `ModLog.txt` (in `AppData/LocalLow/Team Cherry/Hollow Knight` on Windows) reports no errors.
+- **Setup pitfall**: Lumafly keeps a backup of the vanilla `Assembly-CSharp.dll` as `Assembly-CSharp.dll.v` and restores it when the API is disabled. If that backup comes from another game version, disabling the API breaks the game. Before installing the API after a branch switch, compare the backup's hash with the freshly installed vanilla file (Steam "Verify integrity" restores vanilla files). Reports of broken mod setups after downgrading: [Lumafly issue 241](https://github.com/TheMulhima/Lumafly/issues/241), [issue 248](https://github.com/TheMulhima/Lumafly/issues/248).
 - **Proton**: not needed, since native Linux and macOS builds exist; Proton remains an option to test.
 
 ## Decision
 
 **Go** as the first test game. Next steps:
 
-1. Confirm the publisher policy (Unity version confirmed: 6000.0.61f1 on the current build).
-2. Choose the target game version (see Technical notes), then install the Modding API with Lumafly, and try the existing mods listed above to see how they behave and overlap.
+1. Confirm the publisher policy.
+2. Target game version chosen: the 1.5.78.11833 beta branch, Modding API installed and checked in game (see Technical notes). Next, install and try the existing mods listed above to see how they behave and overlap.
 3. Write a decision record for the loader (Modding API) and the loader adapter in `core/unity`.
 4. Start with features that test different parts of the architecture: `motor.hold-to-toggle` (input), `motion.camera-shake` (camera), `assist.game-speed` (engine time), plus the accessible settings menu.
 5. Contact the authors of the existing accessibility mods (unlicensed ones first) before reusing any idea in depth.
