@@ -32,7 +32,7 @@ Key classes and systems (input, UI, camera, audio, dialogue), with how they were
 
 | Feature ID | Patched method | Notes |
 |---|---|---|
-| `motion.camera-shake` | `On.GameCameras.ResumeCameraShake` (re-apply after the game re-enables the FSM) | Intensity 0 disables `GameCameras.cameraShakeFSM` (as ScreenShakeService does); 0 < intensity < 1 scales the `FsmVector3` extents of `ShakePositionV2`, `ShakePosition`, `iTweenShakePosition`, `iTweenShakeRotation` actions in that FSM. Log confirms it engages at 0 and 0.3; visual effect awaiting the maintainer's report. |
+| `motion.camera-shake` | `On.GameCameras.ResumeCameraShake` (re-apply after the game re-enables the FSM) | Intensity 0 disables `GameCameras.cameraShakeFSM` (as ScreenShakeService does); 0 < intensity < 1 scales the `FsmVector3` extents of `ShakePositionV2`, `ShakePosition`, `iTweenShakePosition`, `iTweenShakeRotation` actions in that FSM. Verified in game by the maintainer on 2026-12-12: no shake at 0, clearly weaker shake at 0.3. Not player-tested. |
 
 ## Pitfalls
 

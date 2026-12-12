@@ -54,4 +54,4 @@ External tools that cover needs this mod does not. List equivalents for each sys
 
 | System | Game version | Store | Loader version | Date |
 |---|---|---|---|---|
-| Windows 11 | 1.5.78.11833 | Steam (beta branch) | Modding API 1.5.78.11833-77 | 2026-12-12 (loading only) |
+| Windows 11 | 1.5.78.11833 | Steam (beta branch) | Modding API 1.5.78.11833-77 | 2026-12-12 (camera shake, by the maintainer) |

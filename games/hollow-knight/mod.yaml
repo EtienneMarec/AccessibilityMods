@@ -24,7 +24,7 @@ features:
     notes: "Focus (heal), Nail Arts, Crystal Dash, Dream Nail"
   - id: motion.camera-shake
     status: in-progress
-    notes: "Scales GameCameras.cameraShakeFSM; set through profile.json only, no in-game menu yet"
+    notes: "Works in game (maintainer, 2026-12-12, intensity 0 and 0.3); in-progress until the accessible in-game menu exists"
   - id: assist.game-speed
     status: planned
     notes: "Unity Time.timeScale"
