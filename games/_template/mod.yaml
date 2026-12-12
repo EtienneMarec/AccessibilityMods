@@ -14,7 +14,7 @@ loader:
 
 mod:
   version: 0.1.0
-  spec_version: 0.1.0       # version of spec/features.yaml this mod targets
+  spec_version: 0.2.0       # version of spec/features.yaml this mod targets
 
 # Feature status: planned | in-progress | implemented | player-tested
 # "player-tested" means someone who needs the feature has tried it.

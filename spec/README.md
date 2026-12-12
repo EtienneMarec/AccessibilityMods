@@ -38,6 +38,8 @@ Types: `bool`, `int`, `float`, `enum`, `color`, `list`.
 
 - `GAG`: [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/), cited by guideline name.
 - `XAG<n>`: [Xbox Accessibility Guidelines](https://learn.microsoft.com/gaming/accessibility/guidelines), cited by number.
+- `APX`: [AbleGamers Accessible Player Experiences](https://accessible.games/accessible-player-experiences/), cited by pattern name.
+- `W3C COGA`: [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/), cited by pattern title.
 - `seen-in`: games that ship this option natively, as design references.
 
 Draft references were written from memory and must be checked against the source before a feature becomes `stable`.

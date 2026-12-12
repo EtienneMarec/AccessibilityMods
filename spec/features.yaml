@@ -1,6 +1,6 @@
 # AccessibilityMods feature catalog.
 # Schema and rules: spec/README.md. IDs are permanent: deprecate, never rename.
-spec_version: 0.1.0
+spec_version: 0.2.0
 
 features:
 
@@ -81,8 +81,12 @@ features:
     needs: [dyslexia, low vision]
     params:
       - { name: font, type: enum, values: [sans-serif, dyslexia-friendly], default: sans-serif }
+      - { name: letter-spacing, type: float, min: 0.0, max: 0.5, default: 0.0 }
+      - { name: word-spacing, type: float, min: 0.0, max: 1.0, default: 0.0 }
+      - { name: line-spacing, type: float, min: 1.0, max: 2.0, default: 1.0 }
     scope: engine
-    refs: ["seen-in: Rayman Legends Retold"]
+    refs: ["seen-in: Rayman Legends Retold", "British Dyslexia Association Style Guide"]
+    notes: Spacing values are extra spacing in em. The BDA guide suggests letter spacing around 35% of average letter width, word spacing at least 3.5 times letter spacing and line spacing 1.5. Candidate fonts (OFL) are Atkinson Hyperlegible Next, Lexend, Andika and OpenDyslexic; Luciole needs attribution (CC BY 4.0).
     status: draft
 
   - id: vision.screen-reader-ui
@@ -106,6 +110,101 @@ features:
     refs: ["seen-in: Hades accessibility mods", "seen-in: The Last of Us Part II"]
     status: draft
 
+  - id: vision.magnifier
+    category: vision
+    name: Screen magnifier
+    summary: Zooms into part of the screen on demand.
+    needs: [low vision, central vision loss]
+    params:
+      - { name: zoom, type: float, min: 1.5, max: 8.0, default: 2.0 }
+    scope: universal
+    refs: ["seen-in: The Last of Us Part II"]
+    notes: Windows Magnifier covers many games; an in-game version can follow the camera or the cursor.
+    status: draft
+
+  - id: vision.ocr-speech
+    category: vision
+    name: Read on-screen text aloud
+    summary: Reads any on-screen text aloud through OCR, even where the game exposes no text.
+    needs: [blindness, low vision, dyslexia, low literacy, cognitive disabilities]
+    params:
+      - { name: trigger, type: enum, values: [on-demand, region, automatic], default: on-demand }
+    scope: universal
+    notes: Last resort for blind players (no structure or focus); a gap no existing tool fills for low literacy and dyslexia.
+    status: draft
+
+  - id: vision.interact-cue
+    category: vision
+    name: Interaction sound cue
+    summary: Plays a sound when an interaction prompt appears or an interactive object is in reach.
+    needs: [blindness, low vision]
+    scope: game
+    refs: ["seen-in: God of War Ragnarok", "seen-in: Mortal Kombat 11"]
+    status: draft
+
+  - id: vision.state-sonification
+    category: vision
+    name: Game state sonification
+    summary: Conveys HUD and gameplay state (meters, distance, attack height) through sound.
+    needs: [blindness, low vision]
+    scope: game
+    refs: ["XAG 103", "seen-in: Street Fighter 6", "seen-in: Killer Instinct"]
+    status: draft
+
+  - id: vision.audio-description
+    category: vision
+    name: Audio description
+    summary: Narrates what happens on screen during cutscenes and non-interactive sequences.
+    needs: [blindness, low vision]
+    scope: game
+    refs: ["seen-in: Mortal Kombat 1"]
+    status: draft
+
+  - id: vision.crosshair-style
+    category: vision
+    name: Crosshair style
+    summary: Lets the player choose crosshair color, size and shape.
+    needs: [low vision, color vision deficiency]
+    params:
+      - { name: color, type: color, default: auto }
+      - { name: size, type: float, min: 0.5, max: 4.0, default: 1.0 }
+      - { name: shape, type: enum, values: [default, dot, cross, circle], default: default }
+    scope: game
+    notes: An external overlay can draw a replacement crosshair when the game's own cannot be changed.
+    status: draft
+
+  - id: vision.brightness-limit
+    category: vision
+    name: Brightness limit
+    summary: Caps overall brightness and the brightness of bright UI elements.
+    needs: [photophobia, migraine, light sensitivity]
+    params:
+      - { name: max-brightness, type: float, min: 0.3, max: 1.0, default: 0.8 }
+    scope: universal
+    notes: Need inferred from guidelines; OS filters only cover it partially.
+    status: draft
+
+  - id: vision.hud-layout
+    category: vision
+    name: HUD layout
+    summary: Moves HUD elements toward the center of the screen or the player's eye line.
+    needs: [visual field loss, hemianopia, tunnel vision]
+    scope: game
+    refs: ["GAG: Allow interfaces to be rearranged"]
+    status: draft
+
+  - id: vision.post-effects
+    category: vision
+    name: Post-processing effects
+    summary: Turns off chromatic aberration, film grain, depth of field, vignette, lens flare and bloom.
+    needs: [migraine, low vision, motion sickness, sensory overload]
+    params:
+      - { name: disabled, type: list, values: [chromatic-aberration, film-grain, depth-of-field, vignette, lens-flare, bloom], default: [] }
+    scope: engine
+    refs: ["seen-in: Halo Infinite"]
+    notes: Unreal exposes console variables for most of these (for example r.SceneColorFringe.Max=0). ReShade can only add effects, not remove the game's own.
+    status: draft
+
   # --------------------------------------------------------------- hearing
   - id: hearing.subtitles
     category: hearing
@@ -126,8 +225,10 @@ features:
       - { name: background, type: float, min: 0.0, max: 1.0, default: 0.5 }
       - { name: speaker-names, type: bool, default: true }
       - { name: speaker-colors, type: bool, default: false }
+      - { name: direction-indicators, type: bool, default: false }
     scope: engine
-    refs: ["seen-in: Rayman Legends Retold", "XAG 104"]
+    refs: ["seen-in: Rayman Legends Retold", "seen-in: The Last of Us Part II", "seen-in: God of War Ragnarok", "XAG 104"]
+    notes: XAG 104 asks for at most 2 lines of about 40 characters, scaling to at least 200%, and subtitles that can be turned on before the first line plays.
     status: draft
 
   - id: hearing.captions
@@ -168,6 +269,69 @@ features:
       - { name: channels, type: list, values: [master, music, effects, voice, ambience, ui], default: [master, music, effects, voice, ambience, ui] }
     scope: game
     refs: ["GAG: Provide separate volume controls or mutes for effects, speech and background / music", "seen-in: Rayman Legends Retold"]
+    status: draft
+
+  - id: hearing.live-captions
+    category: hearing
+    name: Live captions
+    summary: Generates captions from game audio by speech recognition when native subtitles are missing.
+    needs: [deafness, hard of hearing, auditory processing]
+    scope: universal
+    notes: Windows 11 Live Captions does this system-wide; an offline speech-recognition mod could place captions in game.
+    status: draft
+
+  - id: hearing.threat-indicators
+    category: hearing
+    name: Threat indicators
+    summary: Shows directional indicators for incoming damage and enemy detection.
+    needs: [deafness, hard of hearing, single-sided hearing, visual field loss]
+    scope: game
+    refs: ["seen-in: The Last of Us Part II", "seen-in: Grounded"]
+    status: draft
+
+  - id: hearing.haptic-cues
+    category: hearing
+    name: Haptic cues
+    summary: Conveys important audio events through vibration patterns.
+    needs: [deafness, deafblindness, hard of hearing]
+    params:
+      - { name: intensity, type: float, min: 0.0, max: 1.0, default: 0.7 }
+    scope: game
+    refs: ["seen-in: The Last of Us Part II"]
+    notes: Generic audio-to-haptics conversion is universal (for example Razer Sensa) but cannot tell events apart.
+    status: draft
+
+  - id: hearing.dialogue-priority
+    category: hearing
+    name: Dialogue priority
+    summary: Lowers background sound while dialogue plays.
+    needs: [hard of hearing, cochlear implant users, auditory processing]
+    params:
+      - { name: ducking, type: float, min: 0.0, max: 1.0, default: 0.5 }
+    scope: engine
+    refs: ["GAG: Keep background noise to minimum during speech"]
+    notes: Engine-level feasibility is unverified; games using FMOD or Wwise may need game-specific work.
+    status: draft
+
+  - id: hearing.loudness-limit
+    category: hearing
+    name: Loudness limit
+    summary: Compresses peaks and caps sudden loud sounds.
+    needs: [tinnitus, hyperacusis, PTSD, sensory overload, unsafe listening]
+    params:
+      - { name: max-level, type: float, min: 0.2, max: 1.0, default: 0.7 }
+    scope: universal
+    notes: No game example found; universal feasibility through a system audio limiter is unverified.
+    status: draft
+
+  - id: hearing.sign-language
+    category: hearing
+    name: Sign language interpretation
+    summary: Shows a sign language interpreter for cutscenes and dialogue.
+    needs: [Deaf sign language users]
+    scope: game
+    refs: ["XAG 104", "seen-in: Forza Horizon 5"]
+    notes: Low feasibility for mods; needs recorded interpreters per language (ASL, BSL, LSF...). No open sign language avatar is usable.
     status: draft
 
   # ----------------------------------------------------------------- motor
@@ -242,6 +406,96 @@ features:
     refs: ["seen-in: Rayman Legends Retold"]
     status: draft
 
+  - id: motor.sensitivity
+    category: motor
+    name: Sensitivity and dead zones
+    summary: Adjusts analog and mouse sensitivity, response curves, dead zones and each axis separately.
+    needs: [tremor, Parkinson's disease, cerebral palsy, limited range of motion]
+    params:
+      - { name: sensitivity, type: float, min: 0.25, max: 4.0, default: 1.0 }
+      - { name: dead-zone, type: float, min: 0.0, max: 0.5, default: 0.1 }
+      - { name: curve, type: enum, values: [linear, exponential, custom], default: linear }
+    scope: universal
+    refs: ["XAG 107", "seen-in: Halo Infinite"]
+    status: draft
+
+  - id: motor.input-filter
+    category: motor
+    name: Input filter
+    summary: Ignores accidental repeated presses, delays acceptance or triggers actions on release.
+    needs: [tremor, Parkinson's disease, cerebral palsy]
+    params:
+      - { name: debounce-ms, type: int, min: 0, max: 1000, default: 0 }
+      - { name: activate-on-release, type: bool, default: false }
+    scope: universal
+    refs: ["XAG 107"]
+    status: draft
+
+  - id: motor.macro
+    category: motor
+    name: Macros
+    summary: Triggers a sequence or a chord of inputs from a single input.
+    needs: [limited reach, one-handed play, dyspraxia]
+    scope: universal
+    refs: ["GAG: Provide a macro system"]
+    status: draft
+
+  - id: motor.simplified-controls
+    category: motor
+    name: Simplified controls
+    summary: Offers an alternative control scheme with fewer and simpler inputs.
+    needs: [limited reach, dyspraxia, cognitive disabilities]
+    scope: game
+    refs: ["seen-in: Street Fighter 6 (Modern controls)"]
+    status: draft
+
+  - id: motor.copilot
+    category: motor
+    name: Copilot
+    summary: Two controllers act as one, so a helper can share control.
+    needs: [tetraplegia, ALS, cerebral palsy, children playing with a carer]
+    scope: universal
+    notes: Reference is Xbox Controller Assist (formerly Copilot), a platform feature; PC support outside Xbox apps is unclear.
+    status: draft
+
+  - id: motor.aim-assist
+    category: motor
+    name: Aim assist
+    summary: Locks on, auto-targets or snaps aim to targets.
+    needs: [tremor, spinal cord injury, cerebral palsy, double vision]
+    params:
+      - { name: strength, type: float, min: 0.0, max: 1.0, default: 0.5 }
+    scope: game
+    refs: ["seen-in: The Last of Us Part II", "seen-in: God of War Ragnarok"]
+    status: draft
+
+  - id: motor.digital-only
+    category: motor
+    name: Digital-only controls
+    summary: Makes every action, camera movement and menu operable with digital presses (keyboard-only, arrow-key look).
+    needs: [switch users, tremor, blindness]
+    scope: engine
+    refs: ["XAG 107", "seen-in: Grounded"]
+    status: draft
+
+  - id: motor.drag-alternative
+    category: motor
+    name: Drag alternative
+    summary: Replaces drag and path gestures with click-to-select and click-to-place.
+    needs: [tremor, limited dexterity]
+    scope: game
+    refs: ["seen-in: Wasteland 2"]
+    status: draft
+
+  - id: motor.speech-input-alternative
+    category: motor
+    name: Voice command alternative
+    summary: Provides a button alternative for every voice command.
+    needs: [speech impairments, AAC users, mutism]
+    scope: game
+    notes: Game Accessibility Guidelines, Speech section (basic level).
+    status: draft
+
   # ------------------------------------------------------------- cognition
   - id: cognition.objective-reminder
     category: cognition
@@ -269,6 +523,62 @@ features:
     refs: ["GAG: Allow players to progress through text prompts at their own pace"]
     status: draft
 
+  - id: cognition.controls-reminder
+    category: cognition
+    name: Controls reminder
+    summary: Shows the current controls on demand during play.
+    needs: [memory impairment, dementia, acquired brain injury, autism]
+    scope: game
+    refs: ["GAG: Indicate / allow reminder of controls during gameplay"]
+    status: draft
+
+  - id: cognition.story-recap
+    category: cognition
+    name: Story recap
+    summary: Summarizes the story so far and recent events.
+    needs: [dementia, acquired brain injury, brain fog, returning after a break]
+    scope: game
+    status: draft
+
+  - id: cognition.puzzle-hints
+    category: cognition
+    name: Puzzle hints
+    summary: Gives graduated hints, with frequency adjustable up or down.
+    needs: [intellectual disability, cognitive disabilities]
+    params:
+      - { name: frequency, type: enum, values: [off, rare, normal, frequent], default: normal }
+    scope: game
+    refs: ["seen-in: God of War Ragnarok (PC)"]
+    status: draft
+
+  - id: cognition.hud-declutter
+    category: cognition
+    name: HUD declutter
+    summary: Hides non-interactive HUD elements.
+    needs: [ADHD, cerebral visual impairment, sensory overload]
+    scope: game
+    status: draft
+
+  - id: cognition.number-alternatives
+    category: cognition
+    name: Number alternatives
+    summary: Shows bars, icons or comparisons instead of raw numbers.
+    needs: [dyscalculia]
+    scope: game
+    refs: ["W3C COGA: Provide Alternatives for Numerical Concepts"]
+    status: draft
+
+  - id: cognition.text-translation
+    category: cognition
+    name: Text translation
+    summary: Translates on-screen text into the player's language.
+    needs: [non-native readers, untranslated games]
+    params:
+      - { name: language, type: enum, values: [auto], default: auto }
+    scope: universal
+    notes: OCR overlays (Translumo, LunaTranslator) are universal; text hooking (XUnity.AutoTranslator) is engine-level and more accurate.
+    status: draft
+
   # ------------------------------------------------------ photosensitivity
   - id: photosensitivity.flash-reduction
     category: photosensitivity
@@ -280,6 +590,16 @@ features:
     scope: game
     refs: ["GAG: Avoid flickering images and repetitive patterns", "XAG 118"]
     notes: XAG 118 combines luminance change, frequency (over 3 per second), screen area and a separate red-flash rule; a single parameter cannot express it. EA IRIS can validate results.
+    status: draft
+
+  - id: photosensitivity.pattern-reduction
+    category: photosensitivity
+    name: Pattern reduction
+    summary: Softens high-contrast stripe and grid patterns.
+    needs: [photosensitive epilepsy, migraine]
+    scope: game
+    refs: ["XAG 118"]
+    notes: EA IRIS can detect problem patterns for validation.
     status: draft
 
   # ---------------------------------------------------------------- motion
@@ -330,6 +650,42 @@ features:
     scope: universal
     status: draft
 
+  - id: motion.weapon-sway
+    category: motion
+    name: Weapon sway
+    summary: Turns off weapon sway.
+    needs: [motion sickness, vestibular disorders]
+    scope: game
+    refs: ["XAG 117"]
+    status: draft
+
+  - id: motion.auto-camera
+    category: motion
+    name: Automatic camera
+    summary: Turns off automatic camera centering and movement.
+    needs: [motion sickness, vestibular disorders]
+    scope: game
+    refs: ["XAG 117", "seen-in: Sea of Thieves"]
+    status: draft
+
+  - id: motion.camera-distance
+    category: motion
+    name: Camera distance
+    summary: Lets the player change camera distance or switch between first and third person.
+    needs: [motion sickness, vestibular disorders]
+    scope: game
+    refs: ["XAG 117", "seen-in: Assassin's Creed Valhalla"]
+    status: draft
+
+  - id: motion.background-motion
+    category: motion
+    name: Background motion
+    summary: Turns off animated backgrounds and moving UI elements.
+    needs: [motion sickness, nystagmus, cerebral visual impairment, ADHD, sensory overload]
+    scope: game
+    refs: ["XAG 117"]
+    status: draft
+
   # ---------------------------------------------------------------- phobia
   - id: phobia.content-filter
     category: phobia
@@ -340,6 +696,34 @@ features:
       - { name: subjects, type: list, values: [spiders, insects, snakes, blood, needles], default: [] }
     scope: game
     refs: ["seen-in: Rayman Legends Retold (Arachnophobia Mode)", "seen-in: Grounded"]
+    status: draft
+
+  - id: phobia.content-warnings
+    category: phobia
+    name: Content warnings
+    summary: Warns ahead of triggers such as jump scares and sensitive themes.
+    needs: [PTSD, anxiety, phobias, eating disorders]
+    scope: universal
+    notes: Crowd-sourced databases such as Does the Dog Die already exist; a mod could show warnings in game.
+    status: draft
+
+  - id: phobia.startle-reduction
+    category: phobia
+    name: Startle reduction
+    summary: Removes or softens jump scares and sudden loud stingers.
+    needs: [anxiety, PTSD, autism, hyperacusis]
+    scope: game
+    refs: ["GAG: Avoid any sudden unexpected movement or events"]
+    notes: No native toggle found in shipped games.
+    status: draft
+
+  - id: phobia.underwater-comfort
+    category: phobia
+    name: Underwater comfort
+    summary: Makes deep water clearer and removes breath limits.
+    needs: [thalassophobia]
+    scope: game
+    refs: ["seen-in: Horizon Forbidden West", "seen-in: Sea of Thieves"]
     status: draft
 
   # ---------------------------------------------------------------- assist
@@ -372,4 +756,60 @@ features:
     needs: [any reason]
     scope: game
     refs: ["seen-in: The Last of Us Part II (Skip Puzzle)", "seen-in: Marvel's Spider-Man"]
+    status: draft
+
+  - id: assist.navigation-assist
+    category: assist
+    name: Navigation assist
+    summary: One input points the camera or a path toward the current objective.
+    needs: [blindness, intellectual disability, memory impairment]
+    scope: game
+    refs: ["seen-in: The Last of Us Part II"]
+    status: draft
+
+  - id: assist.save-anywhere
+    category: assist
+    name: Save anywhere
+    summary: Lets the player save at any time, with frequent autosaves.
+    needs: [chronic fatigue, multiple sclerosis, POTS, ADHD, sudden interruptions]
+    scope: game
+    refs: ["APX: Save Early, Save Often"]
+    status: draft
+
+  - id: assist.offer-after-failure
+    category: assist
+    name: Assist offer after failure
+    summary: Offers optional help after repeated failure, without forcing it.
+    needs: [any reason, players who do not open menus]
+    params:
+      - { name: after-failures, type: int, min: 1, max: 20, default: 5 }
+    scope: game
+    refs: ["seen-in: New Super Mario Bros. Wii (Super Guide)", "seen-in: Rayman Legends Retold (Fairy Blessing)"]
+    status: draft
+
+  - id: assist.auto-play
+    category: assist
+    name: Auto-play
+    summary: The game plays a section by itself, and the player can take over at any time.
+    needs: [severe motor disabilities, cognitive disabilities]
+    scope: game
+    refs: ["seen-in: New Super Mario Bros. Wii (Super Guide)"]
+    status: draft
+
+  - id: assist.enemy-behavior
+    category: assist
+    name: Enemy behavior
+    summary: Tunes enemy aggression, flanking and awareness.
+    needs: [motor disabilities, cognitive disabilities, anxiety]
+    scope: game
+    refs: ["seen-in: The Last of Us Part II"]
+    status: draft
+
+  - id: assist.infinite-stamina
+    category: assist
+    name: Infinite stamina
+    summary: Removes stamina and breath limits.
+    needs: [motor disabilities, fatigue]
+    scope: game
+    refs: ["seen-in: Celeste (Assist Mode)"]
     status: draft
