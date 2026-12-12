@@ -8,13 +8,14 @@ features:
   - id: vision.colorblind-filter
     category: vision
     name: Color vision filter
-    summary: Recolors the image so that color-coded information stays distinguishable.
+    summary: Compensates for color vision deficiency so that color-coded information stays distinguishable (recoloring, or luminance contrast for achromatopsia).
     needs: [protanopia, deuteranopia, tritanopia, achromatopsia]
     params:
       - { name: mode, type: enum, values: [protanopia, deuteranopia, tritanopia, achromatopsia], default: deuteranopia }
       - { name: strength, type: float, min: 0.0, max: 1.0, default: 1.0 }
     scope: universal
-    refs: ["GAG: Ensure no essential information is conveyed by a colour alone"]
+    refs: ["GAG: Ensure no essential information is conveyed by a fixed colour alone"]
+    notes: Compensate, never simulate. Achromatopsia cannot be helped by recoloring; it needs a luminance-contrast mode.
     status: draft
 
   - id: vision.high-contrast
@@ -93,7 +94,7 @@ features:
       - { name: output, type: enum, values: [screen-reader, tts], default: screen-reader }
       - { name: rate, type: float, min: 0.5, max: 3.0, default: 1.0 }
     scope: engine
-    refs: ["XAG 106", "seen-in: AccessMods UnityAccessibilityLib"]
+    refs: ["XAG 106", "seen-in: Diablo IV", "seen-in: Forza Motorsport"]
     status: draft
 
   - id: vision.audio-navigation
@@ -186,8 +187,9 @@ features:
     name: Hold to toggle
     summary: Actions that require holding a button can be toggled with a single press instead.
     needs: [fatigue, pain, limited grip, tremor]
-    scope: engine
-    refs: ["GAG: Avoid / provide alternatives to holding down buttons", "seen-in: Rayman Legends Retold"]
+    scope: universal
+    refs: ["GAG: Avoid / provide alternatives to requiring buttons to be held down", "XAG 107", "seen-in: The Last of Us Part II", "seen-in: The Long Dark", "seen-in: Rayman Legends Retold"]
+    notes: External mappers (Steam Input, reWASD) can toggle at the input layer but cannot see game state or update prompts; engine and game versions remain worth doing.
     status: draft
 
   - id: motor.mash-to-hold
@@ -195,17 +197,19 @@ features:
     name: No button mashing
     summary: Rapid repeated presses are replaced by holding or a single press.
     needs: [fatigue, pain, limited mobility]
-    scope: engine
-    refs: ["GAG: Avoid repeated inputs (button-mashing / quick time events)"]
+    scope: universal
+    refs: ["GAG: Avoid repeated inputs (button-mashing / quick time events)", "seen-in: The Last of Us Part II", "seen-in: Gears 5"]
+    notes: Input-layer "turbo while held" is universal; a game-aware version can also replace mashing prompts.
     status: draft
 
   - id: motor.auto-fire
     category: motor
     name: Auto fire
-    summary: Repeated attack or shoot actions fire automatically while active.
+    summary: Attacks fire automatically at targets in range, without any input.
     needs: [fatigue, pain, limited mobility]
     scope: game
     refs: ["seen-in: Rayman Legends Retold (Autoshoot)"]
+    notes: Target-aware, hence game-specific. Plain "fire repeatedly while held" is motor.mash-to-hold.
     status: draft
 
   - id: motor.qte-assist
@@ -272,9 +276,10 @@ features:
     summary: Removes or dims flashes, strobes and rapid brightness changes.
     needs: [photosensitive epilepsy, migraine, sensory overload]
     params:
-      - { name: max-change, type: float, min: 0.0, max: 1.0, default: 0.2 }
+      - { name: threshold, type: enum, values: [xag-118, strict], default: xag-118 }
     scope: game
-    refs: ["GAG: Avoid flickering images and repetitive patterns"]
+    refs: ["GAG: Avoid flickering images and repetitive patterns", "XAG 118"]
+    notes: XAG 118 combines luminance change, frequency (over 3 per second), screen area and a separate red-flash rule; a single parameter cannot express it. EA IRIS can validate results.
     status: draft
 
   # ---------------------------------------------------------------- motion
@@ -285,7 +290,7 @@ features:
     needs: [motion sickness, vestibular disorders]
     params:
       - { name: intensity, type: float, min: 0.0, max: 1.0, default: 0.0 }
-    scope: engine
+    scope: game
     refs: ["seen-in: Rayman Legends Retold"]
     status: draft
 
@@ -300,11 +305,13 @@ features:
   - id: motion.fov
     category: motion
     name: Field of view
-    summary: Lets the player widen the field of view.
+    summary: Lets the player adjust the field of view.
     needs: [motion sickness, vestibular disorders]
     params:
-      - { name: degrees, type: int, min: 60, max: 120, default: 90 }
+      - { name: degrees, type: int, min: 50, max: 120, default: 90 }
     scope: game
+    refs: ["seen-in: Halo Infinite"]
+    notes: The right value depends on viewing distance; lower angles can also help. Never assume wider is better.
     status: draft
 
   - id: motion.head-bob
@@ -330,7 +337,7 @@ features:
     summary: Hides or replaces specific distressing content (for example spiders).
     needs: [arachnophobia, other phobias, trauma triggers]
     params:
-      - { name: subjects, type: list, values: [spiders, insects, snakes, blood, needles, deep-water], default: [] }
+      - { name: subjects, type: list, values: [spiders, insects, snakes, blood, needles], default: [] }
     scope: game
     refs: ["seen-in: Rayman Legends Retold (Arachnophobia Mode)", "seen-in: Grounded"]
     status: draft
@@ -364,5 +371,5 @@ features:
     summary: Lets the player skip a level, puzzle or boss they cannot get past.
     needs: [any reason]
     scope: game
-    refs: ["seen-in: Celeste (Assist Mode)"]
+    refs: ["seen-in: The Last of Us Part II (Skip Puzzle)", "seen-in: Marvel's Spider-Man"]
     status: draft

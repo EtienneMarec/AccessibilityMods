@@ -14,6 +14,7 @@
 | `params` | no | Player-adjustable parameters (see below). |
 | `scope` | yes | Where it can be implemented: `universal` (external tool, no mod needed), `engine` (generic per engine, belongs in `core/`), `game` (always game-specific work). |
 | `refs` | no | Guideline references (see below). |
+| `notes` | no | Short implementation caveats. Longer design notes go in `docs/features/<id>.md`. |
 | `status` | yes | `draft`, `stable` or `deprecated`. |
 | `replaced_by` | no | For deprecated features: the ID that replaces it. |
 
