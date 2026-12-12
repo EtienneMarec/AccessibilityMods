@@ -31,6 +31,10 @@ dist/
 *.log
 dumps/
 
+# --- Raw research workspace (final documents go in docs/research/) ---
+research_notes/
+reports/
+
 # --- OS noise ---
 Thumbs.db
 desktop.ini
