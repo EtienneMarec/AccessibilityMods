@@ -58,7 +58,7 @@ The navigator only knows "previous, next, decrease, increase, activate, back". K
 - **Opening**:
   - from the loader's mod menu (the Modding API's "Mods" entry opens ours, per decision 0006);
   - from a shortcut. Proposed: `F9` on keyboard, and holding Select/View + pressing Y/Triangle on a controller. The shortcut is configurable in the profile.
-- **Where it opens (v1)**: only on the title screen and in the pause menu, where the game is already paused. The shortcut does nothing during gameplay. Opening during gameplay (our own pause and game input blocking) comes later.
+- **Where it opens (v1)**: only on the title screen and in the pause menu, where the game is already paused. The opening shortcut does nothing during gameplay; `Shift+F9` (turn everything off) works at any time. Opening during gameplay (our own pause and game input blocking) comes later.
 - **Input**: while the menu is open, game input is blocked so a key does not also act in the game.
 - **Navigation**: Up/Down move, Left/Right change the value, Confirm toggles or opens, Back goes up one page and closes the menu from the top page. Lists wrap around. Holding a direction repeats slowly (a configurable delay, never required).
 - **Changes**:
