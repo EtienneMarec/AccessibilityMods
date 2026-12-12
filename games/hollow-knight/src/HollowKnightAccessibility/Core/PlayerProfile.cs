@@ -64,11 +64,14 @@ namespace AccessibilityMods.HollowKnight.Core
         {
             if (!File.Exists(path))
             {
+                log.Info("Profile: no file at " + path);
                 return null;
             }
             try
             {
-                return JObject.Parse(File.ReadAllText(path));
+                JObject result = JObject.Parse(File.ReadAllText(path));
+                log.Info("Profile: read " + path + " (" + result.Count + " entries)");
+                return result;
             }
             catch (Exception e)
             {

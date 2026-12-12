@@ -16,7 +16,7 @@ All options are off by default and can be combined freely.
 
 ### Settings file (temporary)
 
-Until the in-game menu exists, options live in `AccessibilityMods/profile.json` in your user configuration folder: `%APPDATA%` on Windows, `~/.config` on Linux, `~/Library/Application Support` on macOS. The file is read when the game starts and each time you start or load a save. Example:
+Until the in-game menu exists, options live in `AccessibilityMods/profile.json` in your user configuration folder: `%APPDATA%` on Windows, `~/.config` on Linux, `~/Library/Application Support` on macOS. The file is read when the game starts and each time you start or load a save; `ModLog.txt` says whether it was found. A ready-made example is [profile.example.json](../../profile.example.json) at the repository root:
 
 ```json
 {

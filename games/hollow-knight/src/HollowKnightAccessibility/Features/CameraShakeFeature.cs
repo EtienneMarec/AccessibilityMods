@@ -44,6 +44,7 @@ namespace AccessibilityMods.HollowKnight.Features
 
             if (!enabled || intensity >= 1f)
             {
+                _log.Info(Id + ": off");
                 Disable();
                 return;
             }
@@ -55,8 +56,8 @@ namespace AccessibilityMods.HollowKnight.Features
                 On.GameCameras.ResumeCameraShake += OnResumeCameraShake;
                 _hooked = true;
             }
-            ApplyToFsm();
             _log.Info(Id + ": intensity " + intensity.ToString("0.00"));
+            ApplyToFsm();
         }
 
         public void Disable()
@@ -100,7 +101,8 @@ namespace AccessibilityMods.HollowKnight.Features
             PlayMakerFSM fsm = CurrentFsm();
             if (fsm == null)
             {
-                return; // Not created yet; applied again on the next profile load.
+                _log.Info(Id + ": camera shake FSM not found yet; will apply on the next profile load.");
+                return;
             }
 
             if (_intensity <= 0f)
@@ -109,6 +111,7 @@ namespace AccessibilityMods.HollowKnight.Features
                 {
                     fsm.enabled = false;
                     _weDisabledFsm = true;
+                    _log.Info(Id + ": disabled FSM '" + fsm.FsmName + "' on " + fsm.gameObject.name);
                 }
                 return;
             }
