@@ -56,7 +56,7 @@ namespace AccessibilityMods.HollowKnight.Features
                 On.GameCameras.ResumeCameraShake += OnResumeCameraShake;
                 _hooked = true;
             }
-            _log.Info(Id + ": intensity " + intensity.ToString("0.00"));
+            _log.Info(Id + ": intensity " + intensity.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture));
             ApplyToFsm();
         }
 

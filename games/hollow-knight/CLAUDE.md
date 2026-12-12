@@ -24,15 +24,18 @@ Game-specific knowledge for working on this mod. The project-wide rules are in t
 
 ## Game internals
 
-Key classes and systems (input, UI, camera, audio, dialogue), with how they were found. To fill while implementing: `HeroController`, `InputHandler`, `GameCameras`, PlayMaker FSMs, `GameManager`.
+Key classes and systems (input, UI, camera, audio, dialogue), with how they were found. To fill while implementing: `HeroController`, `InputHandler`, PlayMaker FSMs, `GameManager`.
+
+- **Camera shake** (seen in `ModLog.txt`, 2026-12-12): `GameCameras.cameraShakeFSM` is the FSM `CameraShake` on the `CameraParent` object. It has 24 states with 15 `ShakePositionV2` actions, which share 11 distinct `Extents` values (FSM variables are shared). `GameCameras.StopCameraShake` / `ResumeCameraShake` toggle the FSM around cutscenes and transitions. Found by listing types with Mono.Cecil (`GameCameras`, `CameraShake`, `ShakePositionV2`) and by reading [ScreenShakeService](https://github.com/Emik03/ScreenShakeService) (MPL-2.0).
 
 ## Hooks in place
 
 | Feature ID | Patched method | Notes |
 |---|---|---|
-| `motion.camera-shake` | `On.GameCameras.ResumeCameraShake` (re-apply after the game re-enables the FSM) | Intensity 0 disables `GameCameras.cameraShakeFSM` (as ScreenShakeService does); 0 < intensity < 1 scales the `FsmVector3` extents of `ShakePositionV2`, `ShakePosition`, `iTweenShakePosition`, `iTweenShakeRotation` actions in that FSM. Not verified in game yet. |
+| `motion.camera-shake` | `On.GameCameras.ResumeCameraShake` (re-apply after the game re-enables the FSM) | Intensity 0 disables `GameCameras.cameraShakeFSM` (as ScreenShakeService does); 0 < intensity < 1 scales the `FsmVector3` extents of `ShakePositionV2`, `ShakePosition`, `iTweenShakePosition`, `iTweenShakeRotation` actions in that FSM. Log confirms it engages at 0 and 0.3; visual effect awaiting the maintainer's report. |
 
 ## Pitfalls
 
 - Lumafly keeps the vanilla `Assembly-CSharp.dll` as `Assembly-CSharp.dll.v` and restores it when the API is disabled. After a game version switch, compare its hash with the fresh vanilla file before installing the API (it was correct on the maintainer's machine on 2026-12-12).
 - Lumafly 3.3.0 does not check the game version before installing the API.
+- `ModLog.txt` uses the system locale for numbers (`0,30` on a French system): format logged numbers with `CultureInfo.InvariantCulture`.
