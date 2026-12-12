@@ -6,6 +6,10 @@ Before any code is written for a game, it gets a research note: `docs/research/<
 
 Game IDs are lowercase kebab-case of the game's name, with a year or edition only if needed to disambiguate: `hollow-knight`, `rayman-legends-retold`.
 
+| Game | Note | Decision |
+|---|---|---|
+| Hollow Knight | [hollow-knight.md](hollow-knight.md) | Go (first test game) |
+
 ## Reference studies
 
 | Document | Contents |
