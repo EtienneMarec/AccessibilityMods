@@ -20,7 +20,8 @@ Community mods fill some gaps (mostly screen-reader support for blind players), 
 3. **Our own UI is accessible.** Mod menus are navigable by keyboard and controller, announced by screen readers, and readable at large text sizes.
 4. **No judgment.** Assists are not cheating. No warnings, badges or achievement locks that shame players for using them.
 5. **Depth before breadth.** One game covered well beats ten games covered halfway.
-6. **Reuse and contribute before duplicating.** If a good mod or library already exists (AccessMods, Tolk, an existing per-game mod), we build on it, credit it, or contribute to it.
+6. **No single-OS dependency.** What works on one system should work on the others; where that is impossible, each system gets its own backend.
+7. **Reuse and contribute before duplicating.** If a good mod or library already exists (AccessMods, Tolk, an existing per-game mod), we build on it, credit it, or contribute to it.
 
 ## Legal and ethical boundaries
 
@@ -41,6 +42,10 @@ Community mods fill some gaps (mostly screen-reader support for blind players), 
 | `motion` | Motion sickness, vestibular disorders |
 | `phobia` | Arachnophobia and other content-triggered distress |
 | `assist` | General difficulty and timing assists that serve many of the above |
+
+## Platforms
+
+PC games on **Windows, Linux (including Steam Deck and Proton) and macOS**. No feature may depend on a tool or API specific to one operating system ([decision 0004](decisions/0004-cross-platform.md)).
 
 ## Out of scope (for now)
 

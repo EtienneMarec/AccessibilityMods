@@ -11,6 +11,7 @@ What each core is expected to provide, eventually:
 
 - Loading the player profile and per-game overrides, keyed by feature ID.
 - An in-game accessibility menu that is itself accessible (keyboard, controller, speech).
-- Speech output through a screen-reader bridge.
+- Platform services behind interfaces, one backend per OS: speech output, screen and audio capture, per-user file locations, Proton detection ([decision 0004](../docs/decisions/0004-cross-platform.md)).
+- Speech output through a cross-platform screen-reader bridge, plus an embedded voice that sounds the same everywhere.
 - Reusable implementations of `scope: engine` features from the spec.
 - Logging that the player can attach to a bug report.

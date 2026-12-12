@@ -27,6 +27,7 @@ A library of accessibility mods for PC games, built around **one shared standard
 4. **Feature IDs are permanent.** Never rename or reuse one; deprecate with `replaced_by`.
 5. **Every feature is off by default and independent** of the others.
 6. **Our menus must be accessible** (keyboard, controller, screen reader, large text). A feature whose settings are unreachable for its target players is not done.
+7. **No dependency on a single OS** ([decision 0004](docs/decisions/0004-cross-platform.md)). Targets: Windows, Linux (Proton is first-class) and macOS. OS-specific code goes in `core/` behind an interface, one backend per system. OS tools may be documented only as alternatives, always with their equivalents on the other systems.
 
 ## The standard (spec)
 
@@ -47,7 +48,8 @@ A library of accessibility mods for PC games, built around **one shared standard
 
 - **Rule of two**: code starts in the game mod; it moves to `core/<engine>/` when a second game needs it. No speculative abstractions in core.
 - `mod.yaml` must always reflect reality: feature list and status (`planned`, `in-progress`, `implemented`, `player-tested`), tested game versions.
-- Prefer existing, proven libraries (Harmony, BepInEx, MelonLoader, UE4SS, Tolk, AccessMods libs) over home-made ones.
+- Prefer existing, proven libraries over home-made ones. A library must support Windows, Linux and macOS (or Windows plus a working path under Proton), unless it is one backend among others. Check its license against [docs/research/libraries.md](docs/research/libraries.md) before adopting it.
+- Prefer implementing a feature inside the mod (shader, embedded engine) over relying on an external tool: it then behaves the same on every system.
 - Player-facing strings are localizable; English is the default.
 - Patches must fail safe: if a hook target is missing (game update), log it and disable that feature, never crash the game.
 
@@ -59,6 +61,7 @@ A library of accessibility mods for PC games, built around **one shared standard
 
 ## Tooling
 
-- Shell: Windows, PowerShell 5.1 by default. `tools/*.ps1` must stay ASCII-only (PS 5.1 reads BOM-less files as ANSI).
+- The maintainer's machine: Windows, PowerShell 5.1 by default (PowerShell 7 not installed).
+- `tools/*.ps1` must run on both Windows PowerShell 5.1 and PowerShell 7+ on Linux and macOS: ASCII-only, `Join-Path` instead of hard-coded separators, no Windows-only cmdlets, LF line endings, `#!/usr/bin/env pwsh` shebang.
 - .NET SDK available (`dotnet`). Game DLL references go through a `GameDir` MSBuild property in an uncommitted `*.local.props` file.
-- Deploy: `.\tools\deploy.ps1 -Game <id> [-Configuration Release] [-NoBuild]`.
+- Deploy: `./tools/deploy.ps1 -Game <id> [-Configuration Release] [-NoBuild]` (or `pwsh ./tools/deploy.ps1 ...` on Linux and macOS).

@@ -14,5 +14,6 @@ indent_size = 2
 trim_trailing_whitespace = false
 
 [*.ps1]
-# Windows PowerShell 5.1 reads BOM-less files as ANSI: keep scripts ASCII-only.
-charset = utf-8-bom
+# Scripts must run on Windows PowerShell 5.1 and PowerShell 7+: keep them ASCII-only, no BOM needed.
+charset = utf-8
+end_of_line = lf

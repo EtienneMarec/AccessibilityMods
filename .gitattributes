@@ -1,7 +1,7 @@
 * text=auto
 
-# Windows tooling expects CRLF
-*.ps1 text eol=crlf
+# Windows tooling expects CRLF; PowerShell scripts use LF so they run on Linux and macOS
+*.ps1 text eol=lf
 *.sln text eol=crlf
 *.csproj text eol=crlf
 *.props text eol=crlf

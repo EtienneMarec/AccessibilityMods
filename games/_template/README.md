@@ -16,10 +16,22 @@ All options are off by default and can be combined freely.
 2. Copy the mod files into `<plugin folder>`.
 3. Start the game; open the accessibility menu with `<key / button>`.
 
+### Linux and Steam Deck (Proton)
+
+Set the game's launch options in Steam to `<DLL override line, for example WINEDLLOVERRIDES="winhttp=n,b" %command%>`, then follow the steps above.
+
+### macOS
+
+<Supported or not, and how.>
+
 ## Works well with
 
-External tools that cover needs this mod does not (color filters, remapping, ...).
+External tools that cover needs this mod does not. List equivalents for each system:
+
+| Need | Windows | Linux | macOS |
+|---|---|---|---|
 
 ## Tested with
 
-Game version, store, loader version.
+| System | Game version | Store | Loader version | Date |
+|---|---|---|---|---|

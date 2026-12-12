@@ -22,3 +22,4 @@ Template:
 | [0001](0001-monorepo.md) | One repository for spec, core and all game mods | Accepted |
 | [0002](0002-english-only.md) | Everything in the repository is written in English | Accepted |
 | [0003](0003-deploy-by-copy.md) | Mods are deployed into games by copying build output | Accepted |
+| [0004](0004-cross-platform.md) | Cross-platform by design: no dependency on a single OS | Accepted |

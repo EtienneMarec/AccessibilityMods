@@ -5,7 +5,8 @@ Game-specific knowledge for working on this mod. The project-wide rules are in t
 ## Build and deploy
 
 - Build: `dotnet build src -c Debug` (output in `dist/`)
-- Deploy: `..\..\tools\deploy.ps1 -Game <game-id>`
+- Deploy (from the repository root): `./tools/deploy.ps1 -Game <game-id>`
+- Proton launch options: `<DLL override line>`; OS-specific behavior observed:
 - Game install path: set in the root `local.config.json`, key `<game-id>`.
 
 ## Game internals

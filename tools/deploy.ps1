@@ -1,16 +1,19 @@
+#!/usr/bin/env pwsh
 <#
 .SYNOPSIS
     Builds a game mod and copies its build output into the game's mod-loader folder.
 
 .DESCRIPTION
+    Runs on Windows PowerShell 5.1 and on PowerShell 7+ (Windows, Linux, macOS).
+
     Reads the game's install path from local.config.json (not committed; copy
     local.config.example.json). If games/<id>/deploy.ps1 exists, delegates to it.
     Otherwise builds the first .csproj found under games/<id>/src (if any) and
     copies everything in games/<id>/dist/ into <installPath>/<pluginDir>.
 
 .EXAMPLE
-    .\tools\deploy.ps1 -Game hollow-knight
-    .\tools\deploy.ps1 -Game hollow-knight -Configuration Release -NoBuild
+    ./tools/deploy.ps1 -Game hollow-knight
+    pwsh ./tools/deploy.ps1 -Game hollow-knight -Configuration Release -NoBuild
 #>
 param(
     [Parameter(Mandatory = $true)]
@@ -23,11 +26,22 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+
+# Join-Path only takes two parts on Windows PowerShell 5.1.
+function Join-PathParts {
+    param([string[]]$Parts)
+    $result = $Parts[0]
+    foreach ($part in $Parts[1..($Parts.Length - 1)]) {
+        $result = Join-Path $result $part
+    }
+    return $result
+}
+
 $root = Split-Path -Parent $PSScriptRoot
-$gameDir = Join-Path $root "games\$Game"
+$gameDir = Join-PathParts @($root, 'games', $Game)
 
 if (-not (Test-Path $gameDir)) {
-    throw "No mod folder at games\$Game."
+    throw "No mod folder at games/$Game."
 }
 
 # A game with special needs (Lua mods, asset patches, ...) brings its own script.
@@ -65,13 +79,15 @@ if (-not $NoBuild) {
 
 $distDir = Join-Path $gameDir 'dist'
 if (-not (Test-Path $distDir) -or -not (Get-ChildItem $distDir -Recurse -File)) {
-    throw "Nothing to deploy: games\$Game\dist is empty."
+    throw "Nothing to deploy: games/$Game/dist is empty."
 }
 
-$target = Join-Path $entry.installPath $entry.pluginDir
+# pluginDir is written with forward slashes in the config; normalize for this OS.
+$pluginParts = @($entry.installPath) + ($entry.pluginDir -split '[\\/]' | Where-Object { $_ })
+$target = Join-PathParts $pluginParts
 if (-not (Test-Path $target)) {
     New-Item -ItemType Directory -Force -Path $target | Out-Null
 }
 
 Copy-Item -Path (Join-Path $distDir '*') -Destination $target -Recurse -Force
-Write-Host "Deployed games\$Game\dist -> $target"
+Write-Host "Deployed games/$Game/dist -> $target"

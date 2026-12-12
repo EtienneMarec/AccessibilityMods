@@ -119,7 +119,7 @@ features:
       - { name: zoom, type: float, min: 1.5, max: 8.0, default: 2.0 }
     scope: universal
     refs: ["seen-in: The Last of Us Part II"]
-    notes: Windows Magnifier covers many games; an in-game version can follow the camera or the cursor.
+    notes: OS magnifiers (Windows Magnifier, GNOME and KDE zoom, macOS Zoom) cover many games; an in-game version behaves the same everywhere and can follow the camera or the cursor.
     status: draft
 
   - id: vision.ocr-speech
@@ -277,7 +277,7 @@ features:
     summary: Generates captions from game audio by speech recognition when native subtitles are missing.
     needs: [deafness, hard of hearing, auditory processing]
     scope: universal
-    notes: Windows 11 Live Captions does this system-wide; an offline speech-recognition mod could place captions in game.
+    notes: OS live-caption tools exist on Windows 11, macOS and Linux (third-party apps); an embedded offline speech-recognition engine would behave the same everywhere and place captions in game.
     status: draft
 
   - id: hearing.threat-indicators
@@ -353,7 +353,7 @@ features:
     needs: [fatigue, pain, limited grip, tremor]
     scope: universal
     refs: ["GAG: Avoid / provide alternatives to requiring buttons to be held down", "XAG 107", "seen-in: The Last of Us Part II", "seen-in: The Long Dark", "seen-in: Rayman Legends Retold"]
-    notes: External mappers (Steam Input, reWASD) can toggle at the input layer but cannot see game state or update prompts; engine and game versions remain worth doing.
+    notes: External mappers (Steam Input works on every OS) can toggle at the input layer but cannot see game state or update prompts; engine and game versions remain worth doing.
     status: draft
 
   - id: motor.mash-to-hold

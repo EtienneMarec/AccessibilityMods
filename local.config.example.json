@@ -1,7 +1,15 @@
 {
   "games": {
-    "example-game": {
+    "example-game-windows": {
       "installPath": "C:/Program Files (x86)/Steam/steamapps/common/Example Game",
+      "pluginDir": "BepInEx/plugins/AccessibilityMods"
+    },
+    "example-game-linux-proton": {
+      "installPath": "/home/you/.local/share/Steam/steamapps/common/Example Game",
+      "pluginDir": "BepInEx/plugins/AccessibilityMods"
+    },
+    "example-game-macos": {
+      "installPath": "/Users/you/Library/Application Support/Steam/steamapps/common/Example Game",
       "pluginDir": "BepInEx/plugins/AccessibilityMods"
     }
   }

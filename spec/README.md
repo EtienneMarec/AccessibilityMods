@@ -12,7 +12,7 @@
 | `summary` | yes | One sentence: what the player gets. |
 | `needs` | yes | Conditions or situations this feature helps with. |
 | `params` | no | Player-adjustable parameters (see below). |
-| `scope` | yes | Where it can be implemented: `universal` (external tool, no mod needed), `engine` (generic per engine, belongs in `core/`), `game` (always game-specific work). |
+| `scope` | yes | Where it can be implemented: `universal` (achievable with an external tool, no mod needed; preferably a cross-platform tool, and never a dependency, see [decision 0004](../docs/decisions/0004-cross-platform.md)), `engine` (generic per engine, belongs in `core/`), `game` (always game-specific work). A `universal` feature can still be worth implementing in a mod, so that it behaves the same on every system. |
 | `refs` | no | Guideline references (see below). |
 | `notes` | no | Short implementation caveats. Longer design notes go in `docs/features/<id>.md`. |
 | `status` | yes | `draft`, `stable` or `deprecated`. |

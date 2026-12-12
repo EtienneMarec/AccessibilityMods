@@ -24,10 +24,16 @@ Start with [docs/vision.md](docs/vision.md), then [docs/architecture.md](docs/ar
 2. Run:
 
    ```powershell
-   .\tools\deploy.ps1 -Game <game-id>
+   ./tools/deploy.ps1 -Game <game-id>
    ```
 
+   On Linux and macOS, use [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell): `pwsh ./tools/deploy.ps1 -Game <game-id>`.
+
 The script builds the mod and copies **only the build output** into the game folder. Source code stays in this repository.
+
+## Platforms
+
+Windows, Linux (including Steam Deck and Proton) and macOS. No feature depends on a tool specific to one operating system ([decision 0004](docs/decisions/0004-cross-platform.md)).
 
 ## Contributing
 
