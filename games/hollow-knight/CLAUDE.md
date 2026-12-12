@@ -17,7 +17,10 @@ Game-specific knowledge for working on this mod. The project-wide rules are in t
 
 ## Code layout
 
-- `AccessibilityMod.cs`: the Modding API entry class (`Modding.Mod`). Loader-specific layer only (decision 0006): logging, settings location, menu entry, hook registration. Feature logic goes in separate classes behind our own interfaces.
+- `AccessibilityMod.cs`: the Modding API entry class (`Modding.Mod`). Loader-specific layer only (decision 0006): logging adapter, profile reload on `ModHooks.SavegameLoadHook` and `ModHooks.NewGameHook`.
+- `Core/`: loader-independent pieces meant to move to `core/unity` later: `IModLog`, `PlayerProfile` (reads `profile.json` plus `games/hollow-knight.json` overrides, Newtonsoft.Json shipped by the API).
+- `Features/`: `IFeature`, `FeatureHost` (fail-safe: a throwing feature is logged and disabled for the session), one class per spec feature.
+- Name clash: the game has global types such as `CameraShake`; suffix our classes with `Feature`.
 
 ## Game internals
 
@@ -27,6 +30,7 @@ Key classes and systems (input, UI, camera, audio, dialogue), with how they were
 
 | Feature ID | Patched method | Notes |
 |---|---|---|
+| `motion.camera-shake` | `On.GameCameras.ResumeCameraShake` (re-apply after the game re-enables the FSM) | Intensity 0 disables `GameCameras.cameraShakeFSM` (as ScreenShakeService does); 0 < intensity < 1 scales the `FsmVector3` extents of `ShakePositionV2`, `ShakePosition`, `iTweenShakePosition`, `iTweenShakeRotation` actions in that FSM. Not verified in game yet. |
 
 ## Pitfalls
 

@@ -1,14 +1,22 @@
+using System;
+using AccessibilityMods.HollowKnight.Core;
+using AccessibilityMods.HollowKnight.Features;
 using Modding;
 
 namespace AccessibilityMods.HollowKnight
 {
     /// <summary>
     /// Entry point for the Modding API. This is the loader-specific layer
-    /// (decision 0006): keep feature logic out of this class.
+    /// (decision 0006): it wires logging and profile reloads to the features
+    /// and holds no feature logic itself.
     /// </summary>
     public sealed class AccessibilityMod : Mod
     {
-        public const string ModVersion = "0.1.0";
+        public const string ModVersion = "0.2.0";
+        public const string GameId = "hollow-knight";
+
+        private FeatureHost _host;
+        private IModLog _log;
 
         public AccessibilityMod() : base("Accessibility")
         {
@@ -18,7 +26,48 @@ namespace AccessibilityMods.HollowKnight
 
         public override void Initialize()
         {
-            Log("Accessibility mod " + ModVersion + " loaded. No features enabled yet.");
+            _log = new ModLogAdapter(this);
+            _host = new FeatureHost(_log);
+            _host.Add(new CameraShakeFeature(_log, _host.Fail));
+
+            _log.Info("Accessibility mod " + ModVersion + " loaded. Profile folder: " + PlayerProfile.ConfigRoot());
+            ReloadProfile();
+
+            // Re-read the profile whenever a game starts, so settings can be changed
+            // without restarting the game.
+            ModHooks.SavegameLoadHook += OnSavegameLoad;
+            ModHooks.NewGameHook += ReloadProfile;
+        }
+
+        private void OnSavegameLoad(int slot)
+        {
+            ReloadProfile();
+        }
+
+        private void ReloadProfile()
+        {
+            try
+            {
+                _host.ApplyAll(PlayerProfile.Load(GameId, _log));
+            }
+            catch (Exception e)
+            {
+                _log.Error("Could not apply the profile: " + e);
+            }
+        }
+
+        private sealed class ModLogAdapter : IModLog
+        {
+            private readonly Mod _mod;
+
+            public ModLogAdapter(Mod mod)
+            {
+                _mod = mod;
+            }
+
+            public void Info(string message) => _mod.Log(message);
+            public void Warn(string message) => _mod.LogWarn(message);
+            public void Error(string message) => _mod.LogError(message);
         }
     }
 }

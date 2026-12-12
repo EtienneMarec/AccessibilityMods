@@ -2,17 +2,27 @@
 
 Adds accessibility options to *Hollow Knight*, following the [AccessibilityMods standard](../../spec/README.md).
 
-**Status: early development.** Version 0.1.0 only checks that the mod loads; it has no options yet.
+**Status: early development.** Options are set by editing the player profile file (see below); the in-game accessibility menu is not written yet.
 
 ## Features
 
 | Option | What it does | Status |
 |---|---|---|
 | Hold to toggle (`motor.hold-to-toggle`) | Turns held actions (Focus, Nail Arts, Crystal Dash, Dream Nail) into presses | Planned |
-| Camera shake (`motion.camera-shake`) | Reduces or removes camera shake | Planned |
+| Camera shake (`motion.camera-shake`) | Reduces or removes camera shake (`intensity` from 0 = none to 1 = unchanged) | In progress |
 | Game speed (`assist.game-speed`) | Slows the whole game down | Planned |
 
 All options are off by default and can be combined freely.
+
+### Settings file (temporary)
+
+Until the in-game menu exists, options live in `AccessibilityMods/profile.json` in your user configuration folder: `%APPDATA%` on Windows, `~/.config` on Linux, `~/Library/Application Support` on macOS. The file is read when the game starts and each time you start or load a save. Example:
+
+```json
+{
+  "motion.camera-shake": { "enabled": true, "intensity": 0.0 }
+}
+```
 
 ## Install
 
