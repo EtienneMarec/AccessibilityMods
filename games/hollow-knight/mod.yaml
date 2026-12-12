@@ -1,0 +1,30 @@
+# Manifest for one game mod. Keep it in sync with the code.
+game:
+  id: hollow-knight
+  name: Hollow Knight
+  engine: unity-mono        # unity-mono | unity-il2cpp | unreal4 | unreal5 | godot | custom
+  tested_versions:
+    - store: steam
+      version: "1.5.78.11833"   # Steam beta branch 1.5.78.11833, Unity 2020.2.2f1
+      date: 2026-12-12
+
+loader:
+  name: hk-modding-api      # bepinex | melonloader | hk-modding-api | ue4ss | none
+  version: "1.5.78.11833-77"
+
+mod:
+  version: 0.1.0
+  spec_version: 0.2.0       # version of spec/features.yaml this mod targets
+
+# Feature status: planned | in-progress | implemented | player-tested
+# "player-tested" means someone who needs the feature has tried it.
+features:
+  - id: motor.hold-to-toggle
+    status: planned
+    notes: "Focus (heal), Nail Arts, Crystal Dash, Dream Nail"
+  - id: motion.camera-shake
+    status: planned
+    notes: ""
+  - id: assist.game-speed
+    status: planned
+    notes: "Unity Time.timeScale"

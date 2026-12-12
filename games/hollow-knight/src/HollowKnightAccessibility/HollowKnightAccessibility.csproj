@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- GameDir (the Hollow Knight install folder) comes from an uncommitted
+       GameDir.local.props next to this folder. See GameDir.local.props.example. -->
+  <Import Project="..\GameDir.local.props" Condition="Exists('..\GameDir.local.props')" />
+
+  <PropertyGroup>
+    <!-- Hollow Knight 1.5.78 runs Unity 2020.2 (Mono, .NET Framework 4.x profile). -->
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>HollowKnightAccessibility</AssemblyName>
+    <RootNamespace>AccessibilityMods.HollowKnight</RootNamespace>
+    <Version>0.1.0</Version>
+    <OutputPath>..\..\dist\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ManagedDir>$(GameDir)\hollow_knight_Data\Managed</ManagedDir>
+    <!-- macOS: $(GameDir)/hollow_knight.app/Contents/Resources/Data/Managed (to verify) -->
+    <ManagedDir Condition="!Exists('$(ManagedDir)') And Exists('$(GameDir)\hollow_knight.app')">$(GameDir)\hollow_knight.app\Contents\Resources\Data\Managed</ManagedDir>
+  </PropertyGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GameDir)' == ''" Text="GameDir is not set. Copy src/GameDir.local.props.example to src/GameDir.local.props and set your Hollow Knight install folder." />
+    <Error Condition="!Exists('$(ManagedDir)\Assembly-CSharp.dll')" Text="Assembly-CSharp.dll not found in $(ManagedDir). Check GameDir and that the Modding API is installed." />
+  </Target>
+
+  <ItemGroup>
+    <!-- Reference assemblies so net472 builds on Windows, Linux and macOS without a targeting pack. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Game and Modding API assemblies: referenced from the install, never copied or committed. -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

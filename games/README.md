@@ -17,4 +17,4 @@ Each game folder contains:
 
 | Game | Engine | Features | Status |
 |---|---|---|---|
-| *(none yet)* | | | |
+| [Hollow Knight](hollow-knight/) | Unity (Mono), Modding API | 3 planned | In development (loads, no features yet) |
