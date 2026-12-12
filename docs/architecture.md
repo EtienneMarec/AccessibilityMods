@@ -76,7 +76,7 @@ Keys are feature IDs from the spec, values are their parameters:
 }
 ```
 
-A mod reads the profile at startup, applies what it supports, ignores the rest, and exposes the same settings in its in-game menu.
+A mod reads the profile at startup, applies what it supports, ignores the rest, and exposes the same settings in its in-game menu. The menu itself is designed in [design/accessible-menu.md](design/accessible-menu.md).
 
 ## Development and test loop
 
