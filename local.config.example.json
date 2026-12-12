@@ -8,6 +8,10 @@
       "installPath": "/home/you/.local/share/Steam/steamapps/common/Example Game",
       "pluginDir": "BepInEx/plugins/AccessibilityMods"
     },
+    "hollow-knight-windows": {
+      "installPath": "C:/Program Files (x86)/Steam/steamapps/common/Hollow Knight",
+      "pluginDir": "hollow_knight_Data/Managed/Mods/AccessibilityMods"
+    },
     "example-game-macos": {
       "installPath": "/Users/you/Library/Application Support/Steam/steamapps/common/Example Game",
       "pluginDir": "BepInEx/plugins/AccessibilityMods"

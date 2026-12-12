@@ -94,7 +94,7 @@ Value and effort are first estimates. "Exists" means a community mod already cov
 
 1. Confirm the publisher policy.
 2. Target game version chosen: the 1.5.78.11833 beta branch, Modding API installed and checked in game (see Technical notes). Next, install and try the existing mods listed above to see how they behave and overlap.
-3. Write a decision record for the loader (Modding API) and the loader adapter in `core/unity`.
+3. Loader decision recorded: [decision 0006](../decisions/0006-mod-loaders.md) (Modding API, thin loader adapter extracted to `core/unity` when Silksong starts).
 4. Start with features that test different parts of the architecture: `motor.hold-to-toggle` (input), `motion.camera-shake` (camera), `assist.game-speed` (engine time), plus the accessible settings menu.
 5. Contact the authors of the existing accessibility mods (unlicensed ones first) before reusing any idea in depth.
 

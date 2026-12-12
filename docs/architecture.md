@@ -41,7 +41,7 @@ Backends follow the rule of two: a backend for a new system is written when a pl
 
 | Engine | Mod loader | Patching | Notes |
 |---|---|---|---|
-| Unity (Mono) | BepInEx 5 or MelonLoader | Harmony | Easiest target; start here |
+| Unity (Mono) | The game's community loader: BepInEx 5 in most games, the Modding API for Hollow Knight ([decision 0006](decisions/0006-mod-loaders.md)) | HarmonyX, or MonoMod hooks with the Modding API | Easiest target; start here |
 | Unity (IL2CPP) | MelonLoader (BepInEx 6 has no stable release) | Harmony + Il2CppInterop | Same API surface, more friction |
 | Unreal 4/5 | UE4SS | Lua or C++ mods | Second target |
 | Godot | to be studied | | Godot 4.5+ has experimental AccessKit screen reader support |

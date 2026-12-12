@@ -24,3 +24,4 @@ Template:
 | [0003](0003-deploy-by-copy.md) | Mods are deployed into games by copying build output | Accepted |
 | [0004](0004-cross-platform.md) | Cross-platform by design: no dependency on a single OS | Accepted |
 | [0005](0005-coop-in-scope.md) | Co-op games are in scope; anti-cheat and competitive games stay out | Accepted |
+| [0006](0006-mod-loaders.md) | Each game uses its community's mod loader, behind a thin adapter | Accepted |

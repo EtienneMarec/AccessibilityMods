@@ -9,7 +9,7 @@ game:
       date: YYYY-MM-DD
 
 loader:
-  name: bepinex             # bepinex | melonloader | ue4ss | none
+  name: bepinex             # bepinex | melonloader | hk-modding-api | ue4ss | none
   version: "5.4.23"
 
 mod:
