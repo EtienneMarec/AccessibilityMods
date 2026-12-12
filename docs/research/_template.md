@@ -10,8 +10,9 @@
 
 | Check | Result |
 |---|---|
-| Single-player or offline mode | |
+| Single-player or co-op (no competitive PvP or ranked mode) | |
 | No anti-cheat, no online leaderboards affected | |
+| Co-op only: mods allowed in multiplayer, client-side or all-players install, host authority | |
 | Publisher modding policy | |
 | Mod loader works (BepInEx / MelonLoader / UE4SS / ...) | |
 | Code readable (Mono, unobfuscated, ...) | |

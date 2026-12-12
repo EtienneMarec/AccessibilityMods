@@ -34,6 +34,8 @@ Types: `bool`, `int`, `float`, `enum`, `color`, `list`.
 
 `vision`, `hearing`, `motor`, `cognition`, `photosensitivity`, `motion`, `phobia`, `assist`.
 
+A `communication` category (chat speech-to-text and text-to-speech, pings, voice-chat captions) will be added with the first co-op game ([decision 0005](../docs/decisions/0005-coop-in-scope.md)).
+
 ### References
 
 - `GAG`: [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/), cited by guideline name.

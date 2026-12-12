@@ -25,7 +25,7 @@ Community mods fill some gaps (mostly screen-reader support for blind players), 
 
 ## Legal and ethical boundaries
 
-- **Single-player or offline only.** Never games with anti-cheat, competitive online play or online leaderboards.
+- **Single-player and co-op games only** ([decision 0005](decisions/0005-coop-in-scope.md)). Never games with anti-cheat, competitive PvP, ranked modes or online leaderboards. In co-op, a feature must never degrade other players' experience.
 - **No game files in the repository**: no DLLs, assets, executables or saves. Mods reference game files from the local install.
 - **No DRM circumvention, no piracy.** Players must own the game.
 - Mods patch the game at runtime and leave the install restorable. We follow publishers' modding policies when they publish one.
@@ -51,7 +51,7 @@ PC games on **Windows, Linux (including Steam Deck and Proton) and macOS**. No f
 
 - Consoles (PC modding only).
 - Hardware (adaptive controllers are supported through input remapping, not built).
-- Multiplayer games (see boundaries above).
+- Competitive multiplayer and games with anti-cheat (see boundaries above).
 
 ## Open questions
 

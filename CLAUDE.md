@@ -22,7 +22,7 @@ A library of accessibility mods for PC games, built around **one shared standard
 ## Hard rules (never break)
 
 1. **No game files in the repository**: no game DLLs, executables, assets, saves or decompiled source dumps. `.gitignore` blocks binaries; only redistributable third-party libs go in a `vendor/` folder.
-2. **No multiplayer, anti-cheat or online-leaderboard games.** No DRM circumvention.
+2. **No anti-cheat, competitive PvP, ranked or online-leaderboard games.** Co-op is in scope, but a feature must never degrade other players' experience; shared-state features need the agreement of all players or the host ([decision 0005](docs/decisions/0005-coop-in-scope.md)). No DRM circumvention.
 3. **Never write into a game install folder** except through `tools/deploy.ps1` (or a game's own `deploy.ps1`), and only into the mod-loader folder.
 4. **Feature IDs are permanent.** Never rename or reuse one; deprecate with `replaced_by`.
 5. **Every feature is off by default and independent** of the others.
