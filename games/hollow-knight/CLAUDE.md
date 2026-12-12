@@ -13,7 +13,7 @@ Game-specific knowledge for working on this mod. The project-wide rules are in t
 - Build: `dotnet build games/hollow-knight/src/HollowKnightAccessibility -c Debug` (output in `games/hollow-knight/dist/`).
 - Deploy (from the repository root): `./tools/deploy.ps1 -Game hollow-knight`.
 - Project: `net472` with `Microsoft.NETFramework.ReferenceAssemblies`, so it builds on all three systems. References `Assembly-CSharp` (patched by the API, contains the `Modding` namespace), `UnityEngine`, `UnityEngine.CoreModule` from `$(GameDir)`, never copied (`Private=false`).
-- Mod log: `ModLog.txt` in the save folder (Windows: `%USERPROFILE%/AppData/LocalLow/Team Cherry/Hollow Knight/`). `Mod.Log(...)` writes there with the mod name as prefix.
+- Mod log: `ModLog.txt` in the save folder (Windows: `%USERPROFILE%/AppData/LocalLow/Team Cherry/Hollow Knight/`). `Mod.Log(...)` writes there, prefixed with the class name (`[AccessibilityMod]`), not the display name. Verified in game on 2026-12-12: the mod loads and the title screen lists `Accessibility: 0.1.0`.
 
 ## Code layout
 
