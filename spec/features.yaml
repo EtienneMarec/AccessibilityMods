@@ -1,0 +1,368 @@
+# AccessibilityMods feature catalog.
+# Schema and rules: spec/README.md. IDs are permanent: deprecate, never rename.
+spec_version: 0.1.0
+
+features:
+
+  # ---------------------------------------------------------------- vision
+  - id: vision.colorblind-filter
+    category: vision
+    name: Color vision filter
+    summary: Recolors the image so that color-coded information stays distinguishable.
+    needs: [protanopia, deuteranopia, tritanopia, achromatopsia]
+    params:
+      - { name: mode, type: enum, values: [protanopia, deuteranopia, tritanopia, achromatopsia], default: deuteranopia }
+      - { name: strength, type: float, min: 0.0, max: 1.0, default: 1.0 }
+    scope: universal
+    refs: ["GAG: Ensure no essential information is conveyed by a colour alone"]
+    status: draft
+
+  - id: vision.high-contrast
+    category: vision
+    name: High contrast mode
+    summary: Separates gameplay-relevant elements from the background with strong contrast.
+    needs: [low vision, color vision deficiency, visual processing]
+    params:
+      - { name: background-dim, type: float, min: 0.0, max: 1.0, default: 0.6 }
+    scope: game
+    refs: ["seen-in: Rayman Legends Retold", "seen-in: The Last of Us Part II"]
+    status: draft
+
+  - id: vision.element-highlight
+    category: vision
+    name: Gameplay element highlighting
+    summary: Outlines elements in a color that reflects their role (hazard, enemy, interactive, collectible).
+    needs: [low vision, visual processing, attention]
+    params:
+      - { name: roles, type: list, values: [hazard, enemy, interactive, collectible, ally], default: [hazard, enemy, interactive] }
+      - { name: colors, type: list, default: auto }
+      - { name: thickness, type: float, min: 0.5, max: 4.0, default: 1.5 }
+    scope: game
+    refs: ["seen-in: Rayman Legends Retold"]
+    status: draft
+
+  - id: vision.text-scale
+    category: vision
+    name: Text size
+    summary: Scales all UI and in-game text independently of resolution.
+    needs: [low vision, dyslexia, playing far from the screen]
+    params:
+      - { name: scale, type: float, min: 1.0, max: 3.0, default: 1.0 }
+    scope: engine
+    refs: ["GAG: Use an easily readable default font size", "XAG 101"]
+    status: draft
+
+  - id: vision.hud-scale
+    category: vision
+    name: HUD size
+    summary: Scales HUD elements (health, map, prompts) independently of text.
+    needs: [low vision]
+    params:
+      - { name: scale, type: float, min: 0.5, max: 2.5, default: 1.0 }
+    scope: game
+    status: draft
+
+  - id: vision.hud-background
+    category: vision
+    name: HUD and text backgrounds
+    summary: Puts an adjustable backdrop behind HUD and text for readability.
+    needs: [low vision, visual processing]
+    params:
+      - { name: opacity, type: float, min: 0.0, max: 1.0, default: 0.5 }
+    scope: engine
+    refs: ["seen-in: Rayman Legends Retold"]
+    status: draft
+
+  - id: vision.readable-font
+    category: vision
+    name: Readable font
+    summary: Replaces decorative fonts with a plain sans-serif or dyslexia-friendly font.
+    needs: [dyslexia, low vision]
+    params:
+      - { name: font, type: enum, values: [sans-serif, dyslexia-friendly], default: sans-serif }
+    scope: engine
+    refs: ["seen-in: Rayman Legends Retold"]
+    status: draft
+
+  - id: vision.screen-reader-ui
+    category: vision
+    name: Screen reader for menus
+    summary: Announces focused menu items, values and on-screen text through the player's screen reader or TTS.
+    needs: [blindness, low vision, reading difficulties]
+    params:
+      - { name: output, type: enum, values: [screen-reader, tts], default: screen-reader }
+      - { name: rate, type: float, min: 0.5, max: 3.0, default: 1.0 }
+    scope: engine
+    refs: ["XAG 106", "seen-in: AccessMods UnityAccessibilityLib"]
+    status: draft
+
+  - id: vision.audio-navigation
+    category: vision
+    name: Audio navigation cues
+    summary: Describes or sonifies the surroundings (obstacles, targets, paths) so the game can be played without sight.
+    needs: [blindness]
+    scope: game
+    refs: ["seen-in: Hades accessibility mods", "seen-in: The Last of Us Part II"]
+    status: draft
+
+  # --------------------------------------------------------------- hearing
+  - id: hearing.subtitles
+    category: hearing
+    name: Subtitles
+    summary: Shows dialogue as text, including lines the base game leaves unsubtitled.
+    needs: [deafness, hard of hearing, auditory processing, noisy environment]
+    scope: game
+    refs: ["GAG: Provide subtitles for all important speech", "XAG 104"]
+    status: draft
+
+  - id: hearing.subtitles-style
+    category: hearing
+    name: Subtitle presentation
+    summary: Controls subtitle size, background, speaker names and speaker colors.
+    needs: [deafness, hard of hearing, low vision]
+    params:
+      - { name: size, type: enum, values: [small, medium, large, xlarge], default: medium }
+      - { name: background, type: float, min: 0.0, max: 1.0, default: 0.5 }
+      - { name: speaker-names, type: bool, default: true }
+      - { name: speaker-colors, type: bool, default: false }
+    scope: engine
+    refs: ["seen-in: Rayman Legends Retold", "XAG 104"]
+    status: draft
+
+  - id: hearing.captions
+    category: hearing
+    name: Sound captions
+    summary: Describes important non-speech sounds in text, with their direction.
+    needs: [deafness, hard of hearing]
+    params:
+      - { name: show-direction, type: bool, default: true }
+    scope: game
+    refs: ["GAG: Provide captions or visuals for significant background sounds"]
+    status: draft
+
+  - id: hearing.sound-visualizer
+    category: hearing
+    name: Sound visualizer
+    summary: Shows on-screen indicators for the position and type of nearby sounds.
+    needs: [deafness, hard of hearing, single-sided hearing]
+    scope: game
+    refs: ["seen-in: Fortnite"]
+    status: draft
+
+  - id: hearing.mono-audio
+    category: hearing
+    name: Mono audio
+    summary: Mixes stereo output down to mono so nothing is lost in one ear.
+    needs: [single-sided hearing]
+    scope: universal
+    refs: ["GAG: Provide a stereo / mono toggle"]
+    status: draft
+
+  - id: hearing.volume-channels
+    category: hearing
+    name: Separate volume controls
+    summary: Separate volume for music, effects, voice, ambience and UI.
+    needs: [hard of hearing, auditory processing, sensory overload]
+    params:
+      - { name: channels, type: list, values: [master, music, effects, voice, ambience, ui], default: [master, music, effects, voice, ambience, ui] }
+    scope: game
+    refs: ["GAG: Provide separate volume controls or mutes for effects, speech and background / music", "seen-in: Rayman Legends Retold"]
+    status: draft
+
+  # ----------------------------------------------------------------- motor
+  - id: motor.remap
+    category: motor
+    name: Full input remapping
+    summary: Every action can be bound to any key or button, with saved presets (including one-handed).
+    needs: [limited mobility, one-handed play, adaptive controllers]
+    params:
+      - { name: preset, type: enum, values: [default, one-handed-left, one-handed-right, custom], default: default }
+    scope: universal
+    refs: ["GAG: Allow controls to be remapped / reconfigured", "XAG 107"]
+    status: draft
+
+  - id: motor.hold-to-toggle
+    category: motor
+    name: Hold to toggle
+    summary: Actions that require holding a button can be toggled with a single press instead.
+    needs: [fatigue, pain, limited grip, tremor]
+    scope: engine
+    refs: ["GAG: Avoid / provide alternatives to holding down buttons", "seen-in: Rayman Legends Retold"]
+    status: draft
+
+  - id: motor.mash-to-hold
+    category: motor
+    name: No button mashing
+    summary: Rapid repeated presses are replaced by holding or a single press.
+    needs: [fatigue, pain, limited mobility]
+    scope: engine
+    refs: ["GAG: Avoid repeated inputs (button-mashing / quick time events)"]
+    status: draft
+
+  - id: motor.auto-fire
+    category: motor
+    name: Auto fire
+    summary: Repeated attack or shoot actions fire automatically while active.
+    needs: [fatigue, pain, limited mobility]
+    scope: game
+    refs: ["seen-in: Rayman Legends Retold (Autoshoot)"]
+    status: draft
+
+  - id: motor.qte-assist
+    category: motor
+    name: Quick-time event assist
+    summary: Quick-time events can be slowed down, simplified or completed automatically.
+    needs: [limited mobility, slow reaction, processing speed]
+    params:
+      - { name: mode, type: enum, values: [slower, single-press, automatic], default: slower }
+    scope: game
+    refs: ["GAG: Avoid repeated inputs (button-mashing / quick time events)"]
+    status: draft
+
+  - id: motor.timing-window
+    category: motor
+    name: Wider timing windows
+    summary: Extends time limits on timed inputs (parries, combos, rhythm actions).
+    needs: [slow reaction, tremor, processing speed]
+    params:
+      - { name: multiplier, type: float, min: 1.0, max: 4.0, default: 1.5 }
+    scope: game
+    status: draft
+
+  - id: motor.auto-action
+    category: motor
+    name: Automatic actions
+    summary: Context actions that need precise input (grabbing, interacting, special moves) trigger automatically.
+    needs: [limited mobility, coordination]
+    scope: game
+    refs: ["seen-in: Rayman Legends Retold"]
+    status: draft
+
+  # ------------------------------------------------------------- cognition
+  - id: cognition.objective-reminder
+    category: cognition
+    name: Objective reminder
+    summary: The current objective and next step can be shown or read aloud at any time.
+    needs: [memory, attention, returning after a break]
+    scope: game
+    refs: ["GAG: Indicate / allow reminder of current objectives during gameplay"]
+    status: draft
+
+  - id: cognition.pause-anywhere
+    category: cognition
+    name: Pause anywhere
+    summary: The game, including cutscenes and dialogue, can be paused at any moment.
+    needs: [attention, fatigue, processing speed, sudden interruptions]
+    scope: engine
+    status: draft
+
+  - id: cognition.dialogue-pacing
+    category: cognition
+    name: Dialogue pacing
+    summary: Dialogue and text advance only when the player chooses, never on a timer.
+    needs: [reading speed, processing speed, dyslexia]
+    scope: game
+    refs: ["GAG: Allow players to progress through text prompts at their own pace"]
+    status: draft
+
+  # ------------------------------------------------------ photosensitivity
+  - id: photosensitivity.flash-reduction
+    category: photosensitivity
+    name: Flash reduction
+    summary: Removes or dims flashes, strobes and rapid brightness changes.
+    needs: [photosensitive epilepsy, migraine, sensory overload]
+    params:
+      - { name: max-change, type: float, min: 0.0, max: 1.0, default: 0.2 }
+    scope: game
+    refs: ["GAG: Avoid flickering images and repetitive patterns"]
+    status: draft
+
+  # ---------------------------------------------------------------- motion
+  - id: motion.camera-shake
+    category: motion
+    name: Camera shake
+    summary: Reduces or removes camera shake.
+    needs: [motion sickness, vestibular disorders]
+    params:
+      - { name: intensity, type: float, min: 0.0, max: 1.0, default: 0.0 }
+    scope: engine
+    refs: ["seen-in: Rayman Legends Retold"]
+    status: draft
+
+  - id: motion.motion-blur
+    category: motion
+    name: Motion blur
+    summary: Disables motion blur.
+    needs: [motion sickness, low vision]
+    scope: engine
+    status: draft
+
+  - id: motion.fov
+    category: motion
+    name: Field of view
+    summary: Lets the player widen the field of view.
+    needs: [motion sickness, vestibular disorders]
+    params:
+      - { name: degrees, type: int, min: 60, max: 120, default: 90 }
+    scope: game
+    status: draft
+
+  - id: motion.head-bob
+    category: motion
+    name: Head bob
+    summary: Disables camera bobbing while moving.
+    needs: [motion sickness, vestibular disorders]
+    scope: game
+    status: draft
+
+  - id: motion.center-dot
+    category: motion
+    name: Fixed center dot
+    summary: Shows a permanent dot in the center of the screen as a visual anchor.
+    needs: [motion sickness]
+    scope: universal
+    status: draft
+
+  # ---------------------------------------------------------------- phobia
+  - id: phobia.content-filter
+    category: phobia
+    name: Phobia content filter
+    summary: Hides or replaces specific distressing content (for example spiders).
+    needs: [arachnophobia, other phobias, trauma triggers]
+    params:
+      - { name: subjects, type: list, values: [spiders, insects, snakes, blood, needles, deep-water], default: [] }
+    scope: game
+    refs: ["seen-in: Rayman Legends Retold (Arachnophobia Mode)", "seen-in: Grounded"]
+    status: draft
+
+  # ---------------------------------------------------------------- assist
+  - id: assist.damage
+    category: assist
+    name: Damage assist
+    summary: Reduces damage taken, down to invincibility.
+    needs: [motor, cognition, fatigue, pain, any reason]
+    params:
+      - { name: damage-taken, type: float, min: 0.0, max: 1.0, default: 0.5 }
+    scope: game
+    refs: ["seen-in: Celeste (Assist Mode)", "seen-in: Rayman Legends Retold"]
+    status: draft
+
+  - id: assist.game-speed
+    category: assist
+    name: Game speed
+    summary: Slows the whole game down.
+    needs: [slow reaction, processing speed, tremor, motor]
+    params:
+      - { name: speed, type: float, min: 0.25, max: 1.0, default: 0.75 }
+    scope: engine
+    refs: ["GAG: Include an option to adjust the game speed", "seen-in: Celeste (Assist Mode)"]
+    status: draft
+
+  - id: assist.skip-section
+    category: assist
+    name: Skip section
+    summary: Lets the player skip a level, puzzle or boss they cannot get past.
+    needs: [any reason]
+    scope: game
+    refs: ["seen-in: Celeste (Assist Mode)"]
+    status: draft

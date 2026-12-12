@@ -1,0 +1,8 @@
+{
+  "games": {
+    "example-game": {
+      "installPath": "C:/Program Files (x86)/Steam/steamapps/common/Example Game",
+      "pluginDir": "BepInEx/plugins/AccessibilityMods"
+    }
+  }
+}

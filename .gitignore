@@ -1,0 +1,37 @@
+# --- Local machine config (game install paths, never shared) ---
+local.config.json
+*.local.props
+*.user
+
+# --- Build output ---
+bin/
+obj/
+dist/
+.vs/
+.idea/
+*.suo
+
+# --- Never commit game files ---
+# Binaries are ignored everywhere; vendored third-party libs we are allowed
+# to redistribute go in a `vendor/` folder and are whitelisted explicitly.
+*.dll
+*.exe
+*.pdb
+*.so
+*.pak
+*.ucas
+*.utoc
+*.assets
+*.resS
+*.bundle
+!**/vendor/*.dll
+
+# Saves, logs and dumps pulled from a game while researching
+*.sav
+*.log
+dumps/
+
+# --- OS noise ---
+Thumbs.db
+desktop.ini
+.DS_Store

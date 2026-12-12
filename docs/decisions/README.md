@@ -1,0 +1,24 @@
+# Decision log
+
+One file per decision that shapes the project, numbered in order: `NNNN-short-title.md`.
+
+A decision is never edited after the fact. To change one, write a new decision that supersedes it and mark the old one `Superseded by NNNN`.
+
+Template:
+
+```markdown
+# NNNN. Title
+
+- Status: Accepted | Proposed | Superseded by NNNN
+- Date: YYYY-MM-DD
+
+## Context
+## Decision
+## Consequences
+```
+
+| # | Decision | Status |
+|---|---|---|
+| [0001](0001-monorepo.md) | One repository for spec, core and all game mods | Accepted |
+| [0002](0002-english-only.md) | Everything in the repository is written in English | Accepted |
+| [0003](0003-deploy-by-copy.md) | Mods are deployed into games by copying build output | Accepted |
