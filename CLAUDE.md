@@ -10,6 +10,7 @@ A library of accessibility mods for PC games, built around **one shared standard
 
 - The maintainer works alone for now and may later bring in contributors, including people with disabilities. Talk to them in **French**.
 - **Everything in the repository is in English**: code, comments, docs, spec, commit messages ([decision 0002](docs/decisions/0002-english-only.md)).
+- Outreach to disabled players follows [docs/community/outreach.md](docs/community/outreach.md). I may draft messages, but the maintainer posts them; never store personal or medical details about contributors in the repository.
 - I cannot play the games. Before saying a feature works, ask the maintainer to test it in game, and give them clear test steps. "Builds" is not "works", and "works" is not "player-tested".
 
 ## Git
