@@ -1,6 +1,6 @@
 # Design: the accessible settings menu
 
-- Status: Proposed (open questions at the end)
+- Status: Accepted by the maintainer on 2026-12-12 (answers to the open questions at the end); the speech library still needs its spike and decision
 - Date: 2026-12-12
 - First implementation: `games/hollow-knight/`, moved to `core/unity/` when the second Unity game starts (rule of two, [decision 0006](../decisions/0006-mod-loaders.md))
 
@@ -58,7 +58,8 @@ The navigator only knows "previous, next, decrease, increase, activate, back". K
 - **Opening**:
   - from the loader's mod menu (the Modding API's "Mods" entry opens ours, per decision 0006);
   - from a shortcut. Proposed: `F9` on keyboard, and holding Select/View + pressing Y/Triangle on a controller. The shortcut is configurable in the profile.
-- **Pause**: the game is paused while the menu is open, and game input is blocked so a key does not also act in the game.
+- **Where it opens (v1)**: only on the title screen and in the pause menu, where the game is already paused. The shortcut does nothing during gameplay. Opening during gameplay (our own pause and game input blocking) comes later.
+- **Input**: while the menu is open, game input is blocked so a key does not also act in the game.
 - **Navigation**: Up/Down move, Left/Right change the value, Confirm toggles or opens, Back goes up one page and closes the menu from the top page. Lists wrap around. Holding a direction repeats slowly (a configurable delay, never required).
 - **Changes**:
   - apply immediately, so the player can feel the effect;
@@ -127,9 +128,9 @@ The menu's own settings are not spec features: text size, repeat delay, shortcut
 4. **Linux and macOS checks** (native builds of Hollow Knight), as soon as someone can run them.
 5. **Community feedback**: blind players through the AudioGames.net forum, and others through the channels in [outreach.md](../community/outreach.md), once v1 is usable.
 
-## Open questions for the maintainer
+## Answers from the maintainer (2026-12-12)
 
-1. **Menu speech by default.** When a screen reader is detected at startup, should the menu speak without being switched on first? Proposed: yes, and the mod announces "Accessibility mod loaded, press F9 to open the menu". Otherwise a blind player cannot reach the switch that turns speech on. This concerns our own menu only; reading the game's text (`vision.screen-reader-ui`) stays off by default.
-2. **Shortcuts**: `F9`, `Shift+F9`, and Select/View + Y on a controller. Do they clash with anything you use?
-3. **Opening during gameplay**, or only from the title screen and the pause menu, for v1? Opening during gameplay needs our own pause and input blocking, which is more game-specific work.
-4. **Where changes are saved**: into the shared `profile.json`, so they affect every game, or into `games/<game-id>.json`, for this game only? Proposed: shared by default, with a per-game choice later.
+1. **Menu speech by default**: yes, when a screen reader is detected at startup. The mod announces "Accessibility mod loaded, press F9 to open the menu", and the menu speaks. With no screen reader, the menu is silent until speech is switched on in "Menu settings". Reading the game's text (`vision.screen-reader-ui`) stays off by default.
+2. **Shortcuts**: `F9` opens the menu, `Shift+F9` turns every feature off, and Select/View + Y does the same as `F9` on a controller. All three are configurable in the profile.
+3. **Opening**: v1 opens on the title screen and in the pause menu only.
+4. **Saving**: changes go to the shared `profile.json`. A "this game only" choice can come later.
