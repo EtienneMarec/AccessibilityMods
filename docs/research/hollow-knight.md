@@ -2,8 +2,8 @@
 
 - Game ID: `hollow-knight`
 - Developer / publisher: Team Cherry
-- Engine and version: Unity, Mono scripting backend (the community API patches `Assembly-CSharp` with MonoMod). Exact Unity version: **to check** in the install (`Hollow Knight_Data`).
-- Current game version: 1.5.78.11833 (the version the current Modding API targets)
+- Engine and version: Unity, Mono scripting backend (the community API patches `Assembly-CSharp` with MonoMod). The current Steam build runs **Unity 6000.0.61f1** (read from `hollow_knight_Data/globalgamemanagers` and `hollow_knight.exe` on 2026-12-12, Steam build ID 22529139).
+- Game versions: the current release moved to Unity 6 (patch 1.5.12620, dated 2026-03-27 by the [Lumafly compatibility page](https://lumafly.org/compatibility/); not cross-checked). The Modding API v77 targets the older **1.5.78.11833**, still available on Steam as a beta branch.
 - Stores: Steam, GOG (PC versions are moddable; consoles cannot load mods)
 - Platforms: native Windows, macOS and Linux builds
 - Date of this note: 2026-12-12
@@ -15,9 +15,9 @@
 | Single-player or offline mode | Yes, single-player only. Online co-op exists only through the unofficial HKMP mod. |
 | No anti-cheat, no online leaderboards affected | Yes |
 | Publisher modding policy | No official policy found; Team Cherry has tolerated a large modding scene for years. **To check.** |
-| Mod loader works | Yes: community [Modding API](https://github.com/hk-modding/api) (MIT, v77, active December 2026), with Windows, macOS and Linux builds, installed by [Lumafly](https://github.com/TheMulhima/Lumafly) (GPL-3.0, installer only) |
+| Mod loader works | **Only on the 1.5.78.11833 beta branch.** The community [Modding API](https://github.com/hk-modding/api) (MIT, v77, active December 2026), with Windows, macOS and Linux builds, installed by [Lumafly](https://github.com/TheMulhima/Lumafly) (GPL-3.0, installer only). v77 does not support the current Unity 6 build; Lumafly 3.3.0 does not check the game version before installing ([pull request 324](https://github.com/TheMulhima/Lumafly/pull/324), open; [pull request 302](https://github.com/TheMulhima/Lumafly/pull/302) adapts to a new API, work in progress). |
 | Code readable | Yes: Mono, unobfuscated, decompilable with ILSpy or dnSpyEx |
-| Game still updated | No significant updates expected, so hooks should stay stable |
+| Game still updated | **Yes**: the Unity 6 port broke the Modding API, so updates can break hooks. Pin the tested game version in `mod.yaml`. |
 
 ## Existing accessibility
 
@@ -81,6 +81,7 @@ Value and effort are first estimates. "Exists" means a community mod already cov
 ## Technical notes
 
 - **Loader choice**: the community Modding API is the standard for the original game. Every catalog mod uses it, it ships a built-in mod menu and has builds for all three systems, and Lumafly distributes mods through ModLinks. **Silksong uses BepInEx instead** (Thunderstore). The future `core/unity` therefore needs a thin loader adapter (Modding API and BepInEx); this is the first concrete "rule of two" case.
+- **Open question: which game version to target.** The 1.5.78.11833 beta branch keeps the Modding API, the whole mod catalog and the existing accessibility mods. The current Unity 6 build has no Modding API yet, but it runs on the same Unity line as Silksong, which loads mods through BepInEx 5; whether BepInEx works on current Hollow Knight is **unverified**. To be settled in the loader decision record.
 - **Hooks**: MonoMod `On.`/`IL.` hooks provided by the API (for example on `HeroController` for input and damage, `GameCameras`/camera shake controllers, PlayMaker FSMs for enemy behavior).
 - Key systems to map: `HeroController` (input, healing, damage), `InputHandler` (bindings), PlayMaker FSMs (most enemy and boss logic), `GameManager` (saving, scenes), audio playback for sound cues.
 - **Proton**: not needed, since native Linux and macOS builds exist; Proton remains an option to test.
@@ -89,8 +90,8 @@ Value and effort are first estimates. "Exists" means a community mod already cov
 
 **Go** as the first test game. Next steps:
 
-1. Confirm the Unity version and publisher policy.
-2. Install Lumafly and the Modding API, and try the existing mods listed above to see how they behave and overlap.
+1. Confirm the publisher policy (Unity version confirmed: 6000.0.61f1 on the current build).
+2. Choose the target game version (see Technical notes), then install the Modding API with Lumafly, and try the existing mods listed above to see how they behave and overlap.
 3. Write a decision record for the loader (Modding API) and the loader adapter in `core/unity`.
 4. Start with features that test different parts of the architecture: `motor.hold-to-toggle` (input), `motion.camera-shake` (camera), `assist.game-speed` (engine time), plus the accessible settings menu.
 5. Contact the authors of the existing accessibility mods (unlicensed ones first) before reusing any idea in depth.
@@ -101,6 +102,7 @@ Value and effort are first estimates. "Exists" means a community mod already cov
 - [hk-modding/modlinks](https://github.com/hk-modding/modlinks) (ModLinks.xml and ApiLinks.xml, read 2026-12-12)
 - [Lumafly](https://github.com/TheMulhima/Lumafly), [Hollow Knight Wiki: Lumafly](https://hollowknight.wiki/w/Mod:Lumafly)
 - [Hollow Knight Modding Docs](https://prashantmohta.github.io/ModdingDocs)
+- [Lumafly: supported versions](https://lumafly.org/compatibility/), [Lumafly pull request 324](https://github.com/TheMulhima/Lumafly/pull/324), [Lumafly pull request 302](https://github.com/TheMulhima/Lumafly/pull/302) (read 2026-12-12)
 - [HK speedrunning resources (version notes)](https://github.com/hk-speedrunning/HK-Resources/blob/main/README.md)
 - [Family Gaming Database: Hollow Knight](https://www.familygamingdatabase.com/accessibility/Hollow+Knight)
 - Mod repositories linked in the table above (licenses and last push from the GitHub API, 2026-12-12)
