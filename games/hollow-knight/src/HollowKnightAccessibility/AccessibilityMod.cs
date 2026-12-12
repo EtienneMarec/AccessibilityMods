@@ -1,6 +1,7 @@
 using System;
 using AccessibilityMods.HollowKnight.Core;
 using AccessibilityMods.HollowKnight.Features;
+using AccessibilityMods.HollowKnight.Speech;
 using Modding;
 
 namespace AccessibilityMods.HollowKnight
@@ -12,11 +13,12 @@ namespace AccessibilityMods.HollowKnight
     /// </summary>
     public sealed class AccessibilityMod : Mod
     {
-        public const string ModVersion = "0.2.0";
+        public const string ModVersion = "0.3.0";
         public const string GameId = "hollow-knight";
 
         private FeatureHost _host;
         private IModLog _log;
+        private ISpeech _speech;
 
         public AccessibilityMod() : base("Accessibility")
         {
@@ -32,11 +34,26 @@ namespace AccessibilityMods.HollowKnight
 
             _log.Info("Accessibility mod " + ModVersion + " loaded. Profile folder: " + PlayerProfile.ConfigRoot());
             ReloadProfile();
+            StartSpeech();
 
             // Re-read the profile whenever a game starts, so settings can be changed
             // without restarting the game.
             ModHooks.SavegameLoadHook += OnSavegameLoad;
             ModHooks.NewGameHook += ReloadProfile;
+        }
+
+        private void StartSpeech()
+        {
+            string modDirectory = System.IO.Path.GetDirectoryName(typeof(AccessibilityMod).Assembly.Location);
+            _speech = PrismSpeech.Create(modDirectory, _log);
+            if (_speech == null)
+            {
+                return;
+            }
+            _log.Info("Speech: using " + _speech.BackendName + (_speech.IsScreenReader ? " (screen reader)" : " (speech engine)"));
+            // Speech test build (docs/design/accessible-menu.md, plan step 1): speaks in every case.
+            // The menu will speak by default only when a screen reader is detected.
+            _speech.Output("Accessibility mod loaded. Speech test, using " + _speech.BackendName + ".", false);
         }
 
         private void OnSavegameLoad(int slot)

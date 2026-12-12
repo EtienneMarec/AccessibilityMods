@@ -11,7 +11,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>HollowKnightAccessibility</AssemblyName>
     <RootNamespace>AccessibilityMods.HollowKnight</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <OutputPath>..\..\dist\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

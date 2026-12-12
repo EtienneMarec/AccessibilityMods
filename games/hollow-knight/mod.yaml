@@ -13,7 +13,7 @@ loader:
   version: "1.5.78.11833-77"
 
 mod:
-  version: 0.2.0
+  version: 0.3.0
   spec_version: 0.2.0       # version of spec/features.yaml this mod targets
 
 # Feature status: planned | in-progress | implemented | player-tested

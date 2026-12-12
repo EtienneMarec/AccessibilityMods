@@ -19,6 +19,7 @@ Game-specific knowledge for working on this mod. The project-wide rules are in t
 
 - `AccessibilityMod.cs`: the Modding API entry class (`Modding.Mod`). Loader-specific layer only (decision 0006): logging adapter, profile reload on `ModHooks.SavegameLoadHook` and `ModHooks.NewGameHook`.
 - `Core/`: loader-independent pieces meant to move to `core/unity` later: `IModLog`, `PlayerProfile` (reads `profile.json` plus `games/hollow-knight.json` overrides, Newtonsoft.Json shipped by the API).
+- `Speech/`: `ISpeech` and `PrismSpeech`, a P/Invoke binding to the Prism C API (v0.18.4). Speech test build (0.3.0): speaks one sentence at startup, whatever the backend. Only the Windows loader (`LoadLibraryW`) is written; Linux and macOS (`dlopen`) are to do.
 - `Features/`: `IFeature`, `FeatureHost` (fail-safe: a throwing feature is logged and disabled for the session), one class per spec feature.
 - Name clash: the game has global types such as `CameraShake`; suffix our classes with `Feature`.
 
@@ -37,5 +38,7 @@ Key classes and systems (input, UI, camera, audio, dialogue), with how they were
 ## Pitfalls
 
 - Lumafly keeps the vanilla `Assembly-CSharp.dll` as `Assembly-CSharp.dll.v` and restores it when the API is disabled. After a game version switch, compare its hash with the fresh vanilla file before installing the API (it was correct on the maintainer's machine on 2026-12-12).
+- The Modding API loads every `*.dll` at the top of `Mods/<ModName>/` as a managed mod (non-recursive `Directory.GetFiles`). Native libraries go in `Mods/Accessibility/native/`.
+- **Temporary**: `dist/native/prism.dll` (from `prism-windows-x64.zip` v0.18.4, `dynamic/release/bin/`, SHA-256 of the zip `623ab4d0...3520`) and `dist/native/prism-licenses/` (its `NOTICE` and `LICENSES`) are copied by hand, since `dist/` is not committed. A fetch script with pinned checksums comes with the speech library decision.
 - Lumafly 3.3.0 does not check the game version before installing the API.
 - `ModLog.txt` uses the system locale for numbers (`0,30` on a French system): format logged numbers with `CultureInfo.InvariantCulture`.
