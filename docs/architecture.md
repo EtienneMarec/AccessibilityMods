@@ -12,6 +12,8 @@
 
 There is also a **layer 0: external tools**. Some features (`scope: universal` in the spec) can be achieved without modding, for example input remapping through Steam Input, which works the same on Windows, Linux and macOS. A game's README points players to them, so we only write code where a mod is really needed. External tools are never a dependency, and each one is listed with its equivalents on other systems ([decision 0004](decisions/0004-cross-platform.md)).
 
+`research/` sits outside these layers. It holds experiments, such as [flash reduction](../research/flash-reduction/README.md), and nothing in `core/` or `games/` may depend on it.
+
 ## Target platforms
 
 The project is cross-platform by design ([decision 0004](decisions/0004-cross-platform.md)).

@@ -15,6 +15,7 @@ The project takes inspiration from games that already ship strong options (for e
 | [`core/`](core/) | Shared code, one base per engine (Unity, Unreal, ...) |
 | [`games/`](games/) | One subproject per game |
 | [`tools/`](tools/) | Development scripts (build, deploy into the game) |
+| [`research/`](research/) | Experiments and measurements; no mod depends on them |
 
 Start with [docs/vision.md](docs/vision.md), then [docs/architecture.md](docs/architecture.md). Planned work is in [docs/roadmap.md](docs/roadmap.md).
 
