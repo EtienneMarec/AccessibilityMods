@@ -16,7 +16,7 @@ The project takes inspiration from games that already ship strong options (for e
 | [`games/`](games/) | One subproject per game |
 | [`tools/`](tools/) | Development scripts (build, deploy into the game) |
 
-Start with [docs/vision.md](docs/vision.md), then [docs/architecture.md](docs/architecture.md).
+Start with [docs/vision.md](docs/vision.md), then [docs/architecture.md](docs/architecture.md). Planned work is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Testing a mod locally
 
