@@ -1,0 +1,199 @@
+# Expected answers, written before any judge or filter was run on these sequences.
+#
+# Do not edit an answer to match a measurement. If a judge disagrees, report the
+# disagreement. If the reasoning itself was wrong, change it in a commit of its
+# own that says why.
+#
+# wcag   WCAG 2.2, success criterion 2.3.1: our target.
+# xag    XAG 118, which gives approximate figures ("about 20% of the screen").
+# iris   What EA IRIS should answer with its default settings, predicted from its
+#        source code at commit 6b901dee. This is a prediction about a program,
+#        not a statement about risk.
+#
+# Values: "pass", "fail", or "disputed" when the text of the rule can honestly be
+# read both ways. Disputed answers are never counted as right or wrong.
+#
+# calm = true means: at most one flash per second anywhere, and every answer is
+# "pass". It does not mean safe. Everything else is treated as hazardous and is
+# only written with --allow-hazardous.
+#
+# "Transitions" are changes of relative luminance of 0.1 or more in alternating
+# directions. A flash is two transitions, so 7 transitions are more than 3 flashes.
+# This is also how the Trace Center counts.
+#
+# All sequences: 1024x768 (the screen WCAG uses for its area estimate), 60 fps.
+# 25% of a 341x256 rectangle is 21824 pixels, or 2.8% of this screen.
+
+# --- Controls: one threshold at a time ---------------------------------------
+
+[count-under]
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "Full screen, strong contrast, 6 transitions in 0.5 s: exactly 3 flashes, which every rule allows."
+
+[count-over]
+wcag = "fail"
+xag = "fail"
+iris = "fail"
+why = "Same as count-under with a 7th transition: more than 3 flashes in one second."
+
+[contrast-under]
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "10 transitions in 0.9 s, but each one changes relative luminance by 0.090, below 0.1."
+
+[contrast-over]
+wcag = "fail"
+xag = "fail"
+iris = "fail"
+why = "Same as contrast-under with a change of 0.108, above 0.1."
+
+[bright-only]
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "10 transitions of 0.12, but the darker image is at 0.82: the rules only count flashes whose darker image is below 0.80."
+
+[red-under]
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "Saturated red against grey of the same luminance, 6 transitions: 3 red flashes."
+
+[red-over]
+wcag = "fail"
+xag = "fail"
+iris = "fail"
+why = "Same as red-under with a 7th transition. Luminance does not change, so only the red rule can catch it."
+
+[red-small-shift]
+wcag = "pass"
+xag = "fail"
+iris = "fail"
+why = "10 transitions between saturated red and a brick color. The chromaticity difference is 0.14, below the 0.2 of WCAG 2.2, but the older (R-G-B)x320 formula changes by far more than 20."
+
+[area-view-under]
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "One 147x147 patch, 21609 pixels: just below 25% of the 10-degree rectangle."
+
+[area-view-over]
+wcag = "fail"
+xag = "pass"
+iris = "pass"
+why = "One 148x148 patch, 21904 pixels: just above the WCAG area, far below 20% or 25% of the screen. The patch is not aligned on any power-of-two grid, because a filter working by zones must still see it."
+
+[area-screen-22]
+wcag = "fail"
+xag = "fail"
+iris = "pass"
+why = "22% of the screen: above the WCAG area and about 20% (XAG), below 25% (IRIS)."
+
+[area-screen-28]
+wcag = "fail"
+xag = "fail"
+iris = "fail"
+why = "28% of the screen, strong contrast: above every area threshold."
+
+[sustained-3hz]
+wcag = "pass"
+xag = "disputed"
+iris = "fail"
+why = "One transition every 11 frames for 7 s: never more than 6 in one second, so WCAG passes. IRIS has an extended failure for 4 to 6 transitions per second during 4 s. XAG says long flashing can also cause a failure, without a figure."
+
+# --- Cases chosen to expose a judge that looks at the average of the image ----
+
+[halves-opposite]
+wcag = "fail"
+xag = "fail"
+iris = "pass"
+why = "The left and right halves flash in opposite phase. Each half is a full flash over half of the screen, but the average of the image never moves."
+
+[area-30-dim]
+wcag = "fail"
+xag = "fail"
+iris = "pass"
+why = "30% of the screen flashes between 0 and 0.30. The change is three times the threshold for the pixels concerned, but the average of the image moves by 0.09 only."
+
+# --- Cases missing from the Trace Center set: what games do -------------------
+
+[explosion-single]
+calm = true
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "One explosion over a dark scene: it brightens once and fades once, so each point flashes once."
+
+[explosion-chain]
+wcag = "fail"
+xag = "fail"
+iris = "fail"
+why = "Five explosions at the same place, one every 0.2 s, each fading before the next: 5 flashes in one second over more than 25% of the screen."
+
+[explosion-scattered]
+wcag = "disputed"
+xag = "disputed"
+iris = "fail"
+why = "Five explosions at five separate places, one every 0.2 s. The screen flashes five times, but no point flashes more than once. The rules do not say whether flashes at different places add up. IRIS adds them, since it follows the average."
+
+[cut-single]
+calm = true
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "One cut from a night scene to a day scene: one transition, not even one flash. A filter must not punish it."
+
+[cut-rapid]
+wcag = "fail"
+xag = "fail"
+iris = "fail"
+why = "Seven cuts between the night and day scenes, one every 8 frames: 7 transitions in less than one second over most of the screen."
+
+[fade]
+calm = true
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "Day scene to black and back, 1 s each way: one slow flash."
+
+[pan-soft]
+calm = true
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "The camera moves over soft scenery whose luminance varies by less than 0.1. Nothing counts as a transition."
+
+[pan-scenery]
+calm = true
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "The camera moves at an ordinary speed past dark pillars in front of a bright sky. The pillars are far apart, so a point changes at most twice per second. Ordinary game content with strong contrast: the main test of what a filter damages."
+
+[pan-bars]
+wcag = "disputed"
+xag = "disputed"
+iris = "pass"
+why = "The camera sweeps very fast past 128-pixel bars: every point goes from dark to bright 7.5 times per second, but never all at once. Counted point by point this fails. Seen as movement it is not flashing. The average never moves, so IRIS should pass it."
+
+# --- Cases where the filter is switched during the sequence -------------------
+# filter_toggles lists the frames at which step 4 switches the filter, which
+# starts off. The answers below are for the sequence itself, without a filter.
+
+[toggle-calm]
+calm = true
+filter_toggles = [30, 42, 54, 66, 78, 90, 102, 114]
+wcag = "pass"
+xag = "pass"
+iris = "pass"
+why = "A still image, while the player switches the filter 8 times in 1.4 s. Any flash in the output comes from the filter itself."
+
+[toggle-flashing]
+filter_toggles = [60, 150]
+wcag = "fail"
+xag = "fail"
+iris = "fail"
+why = "Full-screen flashing at 5 flashes per second. The filter is switched on in the middle and off again before the end: both moments must not add transitions."

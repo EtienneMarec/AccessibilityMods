@@ -39,3 +39,13 @@ reports/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# --- Research experiments: dangerous sequences stay local (decision 0007) ---
+research/**/out/
+research/**/external/
+research/**/*.avi
+research/**/*.mkv
+research/**/*.mp4
+.venv/
+__pycache__/
+.pytest_cache/
