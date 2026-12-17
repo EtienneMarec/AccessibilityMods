@@ -55,6 +55,5 @@ PC games on **Windows, Linux (including Steam Deck and Proton) and macOS**. No f
 
 ## Open questions
 
-- Licenses: MIT for code and CC BY 4.0 for documentation and the spec are proposed, not decided.
 - Relationship with AccessMods: contribute to `UnityAccessibilityLib` rather than writing our own speech layer?
 - Final project name.

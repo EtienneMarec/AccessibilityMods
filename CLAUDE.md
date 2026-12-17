@@ -19,6 +19,7 @@ A library of accessibility mods for PC games, built around **one shared standard
 - **No `Co-Authored-By` line and no Claude attribution** in commits or PR descriptions.
 - Small commits, one topic each. Do not push or create remote branches without being asked.
 - Remote: <https://github.com/EtienneMarec/AccessibilityMods>.
+- Licenses: MIT for code, CC BY 4.0 for `docs/`, `spec/` and Markdown files ([decision 0008](docs/decisions/0008-licenses.md)).
 
 ## Hard rules (never break)
 

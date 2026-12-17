@@ -26,3 +26,4 @@ Template:
 | [0005](0005-coop-in-scope.md) | Co-op games are in scope; anti-cheat and competitive games stay out | Accepted |
 | [0006](0006-mod-loaders.md) | Each game uses its community's mod loader, behind a thin adapter | Accepted |
 | [0007](0007-flash-reduction-research.md) | Flash reduction starts as a measured research project, outside the mods | Accepted |
+| [0008](0008-licenses.md) | MIT for code, CC BY 4.0 for documentation and the standard | Accepted |

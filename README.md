@@ -38,3 +38,7 @@ Windows, Linux (including Steam Deck and Proton) and macOS. No feature depends o
 ## Contributing
 
 The project is open to advice and contributions, especially from people directly affected by the disabilities it targets. A contribution guide will follow once the first mod is playable.
+
+## License
+
+Code is under the [MIT license](LICENSE). Documentation and the standard (`docs/`, `spec/` and Markdown files) are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Third-party components keep their own license. Details in [decision 0008](docs/decisions/0008-licenses.md).
