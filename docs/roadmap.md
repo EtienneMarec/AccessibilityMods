@@ -4,7 +4,7 @@ Larger pieces of work, in the order they are expected. Details live in the linke
 
 ## Now: real-time flash reduction
 
-A measured research project for `photosensitivity.flash-reduction`: [decision 0007](decisions/0007-flash-reduction-research.md) (proposed), [research note](research/flash-reduction.md).
+A measured research project for `photosensitivity.flash-reduction`: [decision 0007](decisions/0007-flash-reduction-research.md), [research note](research/flash-reduction.md).
 
 ## Next: a screen reader for Unity menus, without per-game code
 

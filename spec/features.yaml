@@ -583,19 +583,19 @@ features:
   - id: photosensitivity.flash-reduction
     category: photosensitivity
     name: Flash reduction
-    summary: Removes or dims flashes, strobes and rapid brightness changes.
+    summary: Dims flashes, strobes and rapid brightness changes. Reduces the risk, does not remove it.
     needs: [photosensitive epilepsy, migraine, sensory overload]
     params:
       - { name: threshold, type: enum, values: [xag-118, strict], default: xag-118 }
-    scope: game
+    scope: engine
     refs: ["GAG: Avoid flickering images and repetitive patterns", "XAG 118"]
-    notes: XAG 118 combines luminance change, frequency (over 3 per second), screen area and a separate red-flash rule; a single parameter cannot express it. EA IRIS can validate results.
+    notes: XAG 118 combines luminance change, frequency (over 3 per second), screen area and a separate red-flash rule; a single parameter cannot express it. The threshold values are under review (decision 0007 targets WCAG 2.2). A filter that runs before the interface is drawn does not cover a flashing interface. EA IRIS alone cannot validate a per-zone filter, see docs/research/flash-reduction.md.
     status: draft
 
   - id: photosensitivity.pattern-reduction
     category: photosensitivity
     name: Pattern reduction
-    summary: Softens high-contrast stripe and grid patterns.
+    summary: Softens high-contrast stripe and grid patterns. Reduces the risk, does not remove it.
     needs: [photosensitive epilepsy, migraine]
     scope: game
     refs: ["XAG 118"]

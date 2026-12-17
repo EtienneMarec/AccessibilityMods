@@ -15,7 +15,7 @@ Community mods fill some gaps (mostly screen-reader support for blind players), 
 
 ## Principles
 
-1. **Nothing about us without us.** Features are designed and validated with the people who need them. A feature is not "done" until someone who needs it has tried it.
+1. **Nothing about us without us.** Features are designed and validated with the people who need them. A feature is not "done" until someone who needs it has tried it. One exception: when the test itself could harm that person (flashes), measurements and a review of the design replace it ([spec](../spec/README.md#features-that-are-dangerous-to-test)).
 2. **Every option is independent, off by default, and reversible.** No bundled "easy mode": players combine exactly what they need. Options should apply live when the game allows it.
 3. **Our own UI is accessible.** Mod menus are navigable by keyboard and controller, announced by screen readers, and readable at large text sizes.
 4. **No judgment.** Assists are not cheating. No warnings, badges or achievement locks that shame players for using them.

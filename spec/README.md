@@ -46,6 +46,27 @@ A `communication` category (chat speech-to-text and text-to-speech, pings, voice
 
 Draft references were written from memory and must be checked against the source before a feature becomes `stable`.
 
+## Feature status in a mod
+
+Each mod declares, in its `mod.yaml`, how far each feature has come:
+
+| Status | Meaning |
+|---|---|
+| `planned` | Chosen for this mod, not started |
+| `in-progress` | Partly working, or its settings cannot be reached yet |
+| `implemented` | Works in game and its settings are reachable, not yet tried by someone who needs it |
+| `player-tested` | Someone who needs the feature has tried it |
+| `design-reviewed` | Replaces `player-tested` for features that are dangerous to test (below) |
+
+### Features that are dangerous to test
+
+For a feature whose test could harm the person it serves (today, every `photosensitivity` feature), the status `player-tested` is not used. It is replaced by `design-reviewed`, which requires both:
+
+1. Measurements by external analyzers on sequences with known answers, published with their failures and limits.
+2. A review by a person concerned, or by an organization that represents them, of the behavior, settings, default values, menus and warnings. The review uses text, graphs and still images only.
+
+`design-reviewed` does not mean safe. The feature's description says that it reduces risk and does not remove it. See [decision 0007](../docs/decisions/0007-flash-reduction-research.md).
+
 ## Versioning
 
 While the spec is in `draft`, anything can change. Once a feature is `stable`, its ID, behavior and parameters can only change in backward-compatible ways: new optional parameters and new enum values are allowed, removals are not.

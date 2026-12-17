@@ -11,7 +11,7 @@ How the project finds people with the disabilities and conditions it targets, fo
 5. **Make our own messages accessible**: plain text, short paragraphs, alt text on images, captions on videos, no information carried by color alone.
 6. **Right request, right time.**
    - Now (design phase): advice on priorities and on what existing mods get wrong. Best asked in general accessibility communities.
-   - Once a build exists: testing requests with clear steps, in the communities matching the features being tested.
+   - Once a build exists: testing requests with clear steps, in the communities matching the features being tested. Photosensitivity features are the exception: design review only, never a test.
 7. **Mental health communities are support spaces first.** Only post there with explicit moderator approval, and never to recruit testers for phobia or trauma-related features without it.
 
 ## Reddit
@@ -99,6 +99,8 @@ Reddit is a good fit: condition-specific communities gather people who share exp
 | r/dementia | Mostly carers of people with dementia | To verify |
 
 ### Photosensitivity, migraine, motion sickness
+
+**Never ask anyone here to test a photosensitivity feature or to watch flashing content.** Ask only for opinions on behavior, settings, wording and warnings, using text, graphs and still images ([spec](../../spec/README.md#features-that-are-dangerous-to-test)).
 
 | Subreddit | Audience | Status |
 |---|---|---|

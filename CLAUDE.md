@@ -48,10 +48,11 @@ A library of accessibility mods for PC games, built around **one shared standard
 ## Code organization
 
 - **Rule of two**: code starts in the game mod; it moves to `core/<engine>/` when a second game needs it. No speculative abstractions in core.
-- `mod.yaml` must always reflect reality: feature list and status (`planned`, `in-progress`, `implemented`, `player-tested`), tested game versions.
+- `mod.yaml` must always reflect reality: feature list and status (`planned`, `in-progress`, `implemented`, `player-tested`, or `design-reviewed` for photosensitivity), tested game versions.
 - Prefer existing, proven libraries over home-made ones. A library must support Windows, Linux and macOS (or Windows plus a working path under Proton), unless it is one backend among others. Check its license against [docs/research/libraries.md](docs/research/libraries.md) before adopting it.
 - Prefer implementing a feature inside the mod (shader, embedded engine) over relying on an external tool: it then behaves the same on every system.
 - Player-facing strings are localizable; English is the default.
+- Photosensitivity work ([decision 0007](docs/decisions/0007-flash-reduction-research.md)): say "risk reduction", never "protection" or "safe". Never ask anyone, maintainer included, to watch flashing content. Dangerous sequences stay local, git-ignored, never played automatically.
 - Patches must fail safe: if a hook target is missing (game update), log it and disable that feature, never crash the game.
 
 ## Decisions and memory
