@@ -16,6 +16,7 @@ Game IDs are lowercase kebab-case of the game's name, with a year or edition onl
 |---|---|
 | [conditions-inventory.md](conditions-inventory.md) | Disabilities and conditions (permanent, temporary, situational), barriers in games, solutions, modding feasibility |
 | [libraries.md](libraries.md) | Libraries, models and tools the project can build on, with licenses and status |
+| [flash-reduction.md](flash-reduction.md) | Real-time flash reduction: existing filters, thresholds read at the source, choice of judges |
 
 ## Benchmarks
 
